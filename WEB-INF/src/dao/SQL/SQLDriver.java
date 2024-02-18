@@ -2,7 +2,7 @@ package dao.SQL;
 
 public enum SQLDriver {
     POSTGRESQL("org.postgresql.Driver", "postgresql", "psqlserv", "but2", "charlescoudeetu", "moi"),
-    H2_2("org.h2.Driver", "h2:tcp", "localhost:8082", "but2", "sa", "");
+    H2_2("org.h2.Driver", "h2:tcp", "localhost/~", "but2", "sa", "");
 
     private String importName;
     private String adress;

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<head>
+    <title>La pizza</title>
+    <meta charset="UTF-8">
+    <link rel='stylesheet' href='/sae401-pizza/style.css'>
+    <script src='/sae401-pizza/script/script.js'></script>
+</head>
+
+<body>
+    <section>
+        <h1>Modifications :</h1>
+        <form class="edit">
+            <input type="text" placeholder="Token">
+        </form>
+    </section>
+    <section class="ingredients">
+        <h1>Ingredients :</h1>
+        <div class="data">
+            <h2>Données :</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <td>ID</td>
+                        <td>Nom</td>
+                        <td>Prix</td>
+                    </tr>                
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </div>
+        <div>
+            <h2>Ajouts :</h2>
+            <form class="ingredients">
+                <input type="number" placeholder="id" required>
+                <input type="text" placeholder="name" required>
+                <input type="number" placeholder="prix en euros" required>
+            
+                <button>Ajouter</button>
+            </form>
+        </div>
+    </section>
+    <section>
+        <h1>Pizza :</h1>
+    </section>
+</body>

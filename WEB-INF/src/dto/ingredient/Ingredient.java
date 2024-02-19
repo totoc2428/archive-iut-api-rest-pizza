@@ -1,4 +1,4 @@
-package dto.main;
+package dto.ingredient;
 
 /**
  * Ingredient

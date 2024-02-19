@@ -32,4 +32,7 @@ CREATE TABLE compositions(
     CONSTRAINT fk_ingredients FOREIGN KEY (i_id) REFERENCES ingredients(i_id)
 );
 
-
+CREATE TABLE tokens(
+    id TEXT PRIMARY KEY,
+    acessLevel TEXT
+);

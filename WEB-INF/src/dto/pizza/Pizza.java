@@ -1,6 +1,8 @@
-package dto.main;
+package dto.pizza;
 
 import java.util.ArrayList;
+
+import dto.ingredient.Ingredient;
 
 public class Pizza {
     private int p_id;
@@ -10,7 +12,6 @@ public class Pizza {
     private ArrayList<Ingredient> ingredients;
 
     public Pizza() {
-
     }
 
     public Pizza(int p_id, String name, String pate, int price, ArrayList<Ingredient> ingredients) {

@@ -1,0 +1,80 @@
+package controleurs.ingredient;
+
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import dao.SQL.terminal.TerminalStyle;
+import dao.ingredient.IngredientDAO;
+import dao.ingredient.IngredientDAODatabase;
+import dao.util.TokenDAO;
+import dto.ingredient.Ingredient;
+import dto.util.RESAPIToken;
+import io.jsonwebtoken.io.IOException;
+
+@WebServlet("/ingredients/add/")
+public class IngredientAddRestApi extends HttpServlet {
+
+    public void doPost(HttpServletRequest req, HttpServletResponse res)
+            throws ServletException, IOException, java.io.IOException {
+        res.setContentType("application/json;charset=UTF-8");
+        if (isAuthorised(req, res)) {
+            addElement(req, res);
+        } else {
+            res.sendError(HttpServletResponse.SC_UNAUTHORIZED);
+        }
+    }
+
+    private boolean isAuthorised(HttpServletRequest req, HttpServletResponse res) {
+        boolean isValid = false;
+        String tokenId = req.getParameter("key");
+        TokenDAO tokenDAO = new TokenDAO();
+        RESAPIToken resapiToken = tokenDAO.findById(tokenId);
+        if (resapiToken != null) {
+            isValid = resapiToken.getlevel().isPostAuthorized();
+        }
+
+        return isValid;
+    }
+
+    private void addElement(HttpServletRequest req, HttpServletResponse res) {
+        ObjectMapper objectMapper = new ObjectMapper();
+        String info = req.getPathInfo();
+
+        IngredientDAO ingredientDAO = new IngredientDAODatabase();
+
+        if (info == null || info.equals("/")) {
+
+            String inputLine;
+            String readLine = "";
+
+            BufferedReader in;
+            try {
+                in = new BufferedReader(new InputStreamReader(req.getInputStream()));
+                while ((inputLine = in.readLine()) != null) {
+                    readLine += inputLine;
+
+                }
+                Ingredient ingredient = objectMapper.readValue(readLine, Ingredient.class);
+                if (ingredient != null) {
+                    if (ingredientDAO.add(ingredient)) {
+                        res.getWriter().print(objectMapper.writeValueAsString(ingredient));
+                    } else {
+                        res.sendError(HttpServletResponse.SC_CONFLICT);
+                    }
+                } else {
+                    res.sendError(HttpServletResponse.SC_BAD_REQUEST);
+                }
+            } catch (java.io.IOException e) {
+                TerminalStyle.showError(e.getMessage());
+            }
+
+        }
+    }
+}

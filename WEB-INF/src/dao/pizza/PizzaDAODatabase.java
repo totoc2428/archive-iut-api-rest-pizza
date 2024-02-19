@@ -1,7 +1,7 @@
-package dao.main;
+package dao.pizza;
 
 import dao.SQL.SQLManager;
-import dto.main.Pizza;
+import dto.pizza.Pizza;
 
 public class PizzaDAODatabase {
     private SQLManager sqlManager;

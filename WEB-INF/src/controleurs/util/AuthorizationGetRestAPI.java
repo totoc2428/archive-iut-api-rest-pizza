@@ -1,52 +1,70 @@
 package controleurs.util;
 
-import java.io.PrintWriter;
-import java.util.ArrayList;
-
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
-
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+import dao.SQL.terminal.TerminalStyle;
 import dao.util.TokenDAO;
 import dto.util.RESAPIToken;
 import io.jsonwebtoken.io.IOException;
 
-@WebServlet("/Authorization/check/*")
+@WebServlet("/authorization/get/*")
 public class AuthorizationGetRestAPI extends HttpServlet {
     public void doGet(HttpServletRequest req, HttpServletResponse res)
             throws ServletException, IOException, java.io.IOException {
         res.setContentType("application/json;charset=UTF-8");
-        PrintWriter out = res.getWriter();
+
+        if (isAuthorised(req, res)) {
+            addToken(req, res);
+        }
+    }
+
+    private void addToken(HttpServletRequest req, HttpServletResponse res) {
         ObjectMapper objectMapper = new ObjectMapper();
         String info = req.getPathInfo();
         TokenDAO tokenDAO = new TokenDAO();
+
         if (info == null || info.equals("/")) {
-            ArrayList<RESAPIToken> l = tokenDAO.findAll();
-            String jsonstring = objectMapper.writeValueAsString(l);
-            out.print(jsonstring);
+            try {
+                res.sendError(HttpServletResponse.SC_BAD_REQUEST);
+            } catch (java.io.IOException e) {
+                TerminalStyle.showError(e.getMessage());
+            }
         } else {
             String[] splits = info.split("/");
             if (splits.length != 2) {
-                res.sendError(HttpServletResponse.SC_BAD_REQUEST);
+                try {
+                    res.sendError(HttpServletResponse.SC_BAD_REQUEST);
+                } catch (java.io.IOException e) {
+                    TerminalStyle.showError(e.getMessage());
+                }
             }
-            String paramter = splits[1];
-            RESAPIToken resapiToken = null;
+            String paramter = splits[2];
+            RESAPIToken resApiToken = null;
             switch (paramter) {
                 case "3":
-                    resapiToken = RESAPIToken.generate(3);
+                    resApiToken = RESAPIToken.generate(3, tokenDAO.findAll());
                     break;
                 case "2":
-                    resapiToken = RESAPIToken.generate(2);
+                    resApiToken = RESAPIToken.generate(2, tokenDAO.findAll());
                     break;
                 default:
-                    resapiToken = RESAPIToken.generate(1);
+                    resApiToken = RESAPIToken.generate(1, tokenDAO.findAll());
                     break;
             }
-            out.print(objectMapper.writeValueAsString(resapiToken));
+            try {
+                res.getWriter().print(objectMapper.writeValueAsString(resApiToken));
+            } catch (java.io.IOException e) {
+                TerminalStyle.showError(e.getMessage());
+            }
         }
+    }
+
+    private boolean isAuthorised(HttpServletRequest req, HttpServletResponse res) {
+        return true;
     }
 }

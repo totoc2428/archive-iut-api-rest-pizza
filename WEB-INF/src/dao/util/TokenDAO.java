@@ -10,6 +10,7 @@ import dto.util.RESAPIToken;
 import dto.util.RESAPITokenLevel;
 
 public class TokenDAO {
+    private final static String TableName = "tokens";
     private SQLManager sqlManager;
 
     public TokenDAO() {
@@ -18,7 +19,7 @@ public class TokenDAO {
 
     public RESAPIToken findById(String id) {
         RESAPIToken resapiToken = null;
-        ResultSet rs = sqlManager.selectInTableWhere("token", "*", "id='" + id + "'");
+        ResultSet rs = sqlManager.selectInTableWhere(TableName, "*", "id='" + id + "'");
         try {
             while (rs.next()) {
                 resapiToken = new RESAPIToken(RESAPITokenLevel.valueOf(rs.getString(1)), rs.getString(0));
@@ -33,7 +34,7 @@ public class TokenDAO {
     public ArrayList<RESAPIToken> findAll() {
         ArrayList<RESAPIToken> tokens = new ArrayList<RESAPIToken>();
 
-        ResultSet rs = sqlManager.selectInTable("ingredients", "*");
+        ResultSet rs = sqlManager.selectInTable(TableName, "*");
         try {
             while (rs.next()) {
                 tokens.add(new RESAPIToken(RESAPITokenLevel.valueOf(rs.getString(1)), rs.getString(0)));
@@ -43,6 +44,11 @@ public class TokenDAO {
         }
 
         return tokens;
+    }
+
+    public boolean add(RESAPIToken resapiToken) {
+        return sqlManager.insertInTable(TableName, new String[] { "id", "acessLevel" },
+                new String[] { resapiToken.getId(), resapiToken.getlevel().name() });
     }
 
 }

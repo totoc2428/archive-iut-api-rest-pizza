@@ -1,4 +1,4 @@
-package dao.main;
+package dao.ingredient;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -6,7 +6,7 @@ import java.util.ArrayList;
 
 import dao.SQL.SQLManager;
 import dao.SQL.terminal.TerminalStyle;
-import dto.main.Ingredient;
+import dto.ingredient.Ingredient;
 
 public class IngredientDAODatabase implements IngredientDAO {
     private SQLManager sqlManager;
@@ -48,28 +48,7 @@ public class IngredientDAODatabase implements IngredientDAO {
     }
 
     @Override
-    public boolean doPost(Ingredient ingredient) {
-        /*
-         * try {
-         * if (findById(ingredient.getId()) == null) {
-         * sqlManager.con.beginRequest();
-         * String request = "INSERT INTO ingredients (id, name)" + " VALUES( ?, ?)";
-         * PreparedStatement ps = sqlManager.con.prepareStatement(request);
-         * 
-         * System.out.println(request);
-         * ps.setInt(1, ingredient.getId());
-         * ps.setString(2, ingredient.getName() + "");
-         * ps.executeUpdate();
-         * 
-         * return true;
-         * } else {
-         * return false;
-         * }
-         * 
-         * } catch (SQLException e) {
-         * System.out.println(e.getMessage());
-         * }
-         */
+    public boolean add(Ingredient ingredient) {
         return sqlManager.insertInTable("ingredients", new String[] { "id", "name", "price" },
                 new String[] { (ingredient.getId() + ""), ingredient.getName(), (ingredient.getPrice() + "") });
 

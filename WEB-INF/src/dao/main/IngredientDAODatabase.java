@@ -1,11 +1,12 @@
-package dao;
+package dao.main;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 
 import dao.SQL.SQLManager;
-import dto.Ingredient;
+import dao.SQL.terminal.TerminalStyle;
+import dto.main.Ingredient;
 
 public class IngredientDAODatabase implements IngredientDAO {
     private SQLManager sqlManager;
@@ -21,10 +22,10 @@ public class IngredientDAODatabase implements IngredientDAO {
         ResultSet rs = sqlManager.selectInTableWhere("ingredients", "*", "id =" + id);
         try {
             while (rs.next()) {
-                ingredient = new Ingredient(rs.getInt(1), rs.getString(2),rs.getInt(3));
+                ingredient = new Ingredient(rs.getInt(1), rs.getString(2), rs.getInt(3));
             }
         } catch (SQLException e) {
-            System.out.println(e.getMessage());
+            TerminalStyle.showError(e.getMessage());
         }
 
         return ingredient;
@@ -37,10 +38,10 @@ public class IngredientDAODatabase implements IngredientDAO {
         ResultSet rs = sqlManager.selectInTable("ingredients", "*");
         try {
             while (rs.next()) {
-                ingredients.add(new Ingredient(rs.getInt(1), rs.getString(2),rs.getInt(3)));
+                ingredients.add(new Ingredient(rs.getInt(1), rs.getString(2), rs.getInt(3)));
             }
         } catch (SQLException e) {
-            System.out.println(e.getMessage());
+            TerminalStyle.showError(e.getMessage());
         }
 
         return ingredients;
@@ -69,7 +70,7 @@ public class IngredientDAODatabase implements IngredientDAO {
          * System.out.println(e.getMessage());
          * }
          */
-        return sqlManager.insertInTable("ingredients", new String[] { "id", "name","price" },
+        return sqlManager.insertInTable("ingredients", new String[] { "id", "name", "price" },
                 new String[] { (ingredient.getId() + ""), ingredient.getName(), (ingredient.getPrice() + "") });
 
     }

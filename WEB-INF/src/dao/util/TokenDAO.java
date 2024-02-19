@@ -1,0 +1,48 @@
+package dao.util;
+
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+
+import dao.SQL.SQLManager;
+import dao.SQL.terminal.TerminalStyle;
+import dto.util.RESAPIToken;
+import dto.util.RESAPITokenLevel;
+
+public class TokenDAO {
+    private SQLManager sqlManager;
+
+    public TokenDAO() {
+        sqlManager = new SQLManager();
+    }
+
+    public RESAPIToken findById(String id) {
+        RESAPIToken resapiToken = null;
+        ResultSet rs = sqlManager.selectInTableWhere("token", "*", "id='" + id + "'");
+        try {
+            while (rs.next()) {
+                resapiToken = new RESAPIToken(RESAPITokenLevel.valueOf(rs.getString(1)), rs.getString(0));
+            }
+        } catch (SQLException e) {
+            TerminalStyle.showError(e.getMessage());
+        }
+
+        return resapiToken;
+    }
+
+    public ArrayList<RESAPIToken> findAll() {
+        ArrayList<RESAPIToken> tokens = new ArrayList<RESAPIToken>();
+
+        ResultSet rs = sqlManager.selectInTable("ingredients", "*");
+        try {
+            while (rs.next()) {
+                tokens.add(new RESAPIToken(RESAPITokenLevel.valueOf(rs.getString(1)), rs.getString(0)));
+            }
+        } catch (SQLException e) {
+            TerminalStyle.showError(e.getMessage());
+        }
+
+        return tokens;
+    }
+
+}

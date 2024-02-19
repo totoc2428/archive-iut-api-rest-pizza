@@ -1,17 +1,16 @@
-package dao;
+package dao.main;
 
 import dao.SQL.SQLManager;
-import dto.Pizza;
+import dto.main.Pizza;
 
 public class PizzaDAODatabase {
     private SQLManager sqlManager;
 
-    public PizzaDAODatabase(){
+    public PizzaDAODatabase() {
         sqlManager = new SQLManager();
     }
 
-
-    public Pizza findById(int id){
+    public Pizza findById(int id) {
         return null;
     }
 }

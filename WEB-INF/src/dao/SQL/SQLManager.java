@@ -56,7 +56,7 @@ public class SQLManager {
 
             TerminalStyle.showInformation(" Try to connect " + url);
             Connection c = DriverManager.getConnection(url, name, pwd);
-            TerminalStyle.showInformation(" Connected to :" + url);
+            TerminalStyle.showDone(" Connected to :" + url);
 
             return c;
         } catch (SQLException e) {

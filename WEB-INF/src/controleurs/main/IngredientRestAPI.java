@@ -1,4 +1,4 @@
-package controleurs;
+package controleurs.main;
 
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
@@ -13,9 +13,9 @@ import javax.servlet.http.HttpServletResponse;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import dao.IngredientDAO;
-import dao.IngredientDAODatabase;
-import dto.Ingredient;
+import dao.main.IngredientDAO;
+import dao.main.IngredientDAODatabase;
+import dto.main.Ingredient;
 import io.jsonwebtoken.io.IOException;
 
 @WebServlet("/ingredients/*")

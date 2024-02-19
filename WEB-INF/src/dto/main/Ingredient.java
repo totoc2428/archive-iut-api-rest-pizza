@@ -1,4 +1,4 @@
-package dto;
+package dto.main;
 
 /**
  * Ingredient
@@ -32,9 +32,13 @@ public class Ingredient {
 
     public void setId(int id) {
         this.id = id;
-    }public void setName(String name) {
+    }
+
+    public void setName(String name) {
         this.name = name;
-    }public void setPrice(int price) {
+    }
+
+    public void setPrice(int price) {
         this.price = price;
     }
 }

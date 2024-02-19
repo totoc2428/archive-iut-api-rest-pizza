@@ -17,10 +17,10 @@ public class IngredientDAOList implements IngredientDAO {
     public IngredientDAOList() {
         this(new ArrayList<Ingredient>() {
             {
-                add(new Ingredient(1, "lardons"));
-                add(new Ingredient(2, "jambon"));
-                add(new Ingredient(3, "champignons"));
-                add(new Ingredient(4, "fromage"));
+                add(new Ingredient(1, "lardons",25));
+                add(new Ingredient(2, "jambon",6));
+                add(new Ingredient(3, "champignons",4));
+                add(new Ingredient(4, "fromage",7));
             }
         });
     }

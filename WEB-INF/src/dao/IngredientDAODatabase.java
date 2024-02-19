@@ -21,7 +21,7 @@ public class IngredientDAODatabase implements IngredientDAO {
         ResultSet rs = sqlManager.selectInTableWhere("ingredients", "*", "id =" + id);
         try {
             while (rs.next()) {
-                ingredient = new Ingredient(rs.getInt(1), rs.getString(2));
+                ingredient = new Ingredient(rs.getInt(1), rs.getString(2),rs.getInt(3));
             }
         } catch (SQLException e) {
             System.out.println(e.getMessage());
@@ -37,7 +37,7 @@ public class IngredientDAODatabase implements IngredientDAO {
         ResultSet rs = sqlManager.selectInTable("ingredients", "*");
         try {
             while (rs.next()) {
-                ingredients.add(new Ingredient(rs.getInt(1), rs.getString(2)));
+                ingredients.add(new Ingredient(rs.getInt(1), rs.getString(2),rs.getInt(3)));
             }
         } catch (SQLException e) {
             System.out.println(e.getMessage());
@@ -69,8 +69,8 @@ public class IngredientDAODatabase implements IngredientDAO {
          * System.out.println(e.getMessage());
          * }
          */
-        return sqlManager.insertInTable("ingredients", new String[] { "id", "name" },
-                new String[] { (ingredient.getId() + ""), ingredient.getName() });
+        return sqlManager.insertInTable("ingredients", new String[] { "id", "name","price" },
+                new String[] { (ingredient.getId() + ""), ingredient.getName(), (ingredient.getPrice() + "") });
 
     }
 

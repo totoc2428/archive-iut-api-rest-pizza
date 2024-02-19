@@ -245,12 +245,14 @@ public class SQLManager {
             ps = con.prepareStatement(request);
             for (int i = 0; i < values.length; i++) {
                 try {
-                    ps.setInt(i, Integer.parseInt(values[i]));
+                    ps.setInt(i + 1, Integer.parseInt(values[i]));
                 } catch (Exception e) {
+                    TerminalStyle.showError("Error not a  int ! " + e.getMessage());
                     try {
-                        ps.setDouble(i, Double.parseDouble(values[i]));
+                        ps.setDouble(i + 1, Double.parseDouble(values[i]));
                     } catch (Exception e2) {
-                        ps.setString(i, values[i]);
+                        TerminalStyle.showError("Error not a  double ! " + e.getMessage());
+                        ps.setString(i + 1, values[i]);
                     }
                 }
             }
@@ -260,6 +262,7 @@ public class SQLManager {
 
             return true;
         } catch (SQLException e) {
+            TerminalStyle.showError(e.getMessage());
             return false;
         }
     }

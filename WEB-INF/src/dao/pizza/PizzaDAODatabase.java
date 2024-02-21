@@ -1,6 +1,10 @@
 package dao.pizza;
 
+import java.sql.ResultSet;
+import java.util.ArrayList;
+
 import dao.SQL.SQLManager;
+import dto.ingredient.Ingredient;
 import dto.pizza.Pizza;
 
 public class PizzaDAODatabase {
@@ -11,6 +15,48 @@ public class PizzaDAODatabase {
     }
 
     public Pizza findById(int id) {
-        return null;
+        sqlManager.connect();
+        Pizza pizza = null;
+        ArrayList<Ingredient> ingredients = new ArrayList<Ingredient>();
+        ResultSet rs= sqlManager.selectInTableWhere("pizzas", "*", "p_id=" + id);
+        String query = "SELECT i.i_id, i.name, i.price FROM ingredients AS i JOIN compositions AS c USING(i_id) WHERE c.p_id=" + id;
+        ResultSet rsIngredients = sqlManager.selectQueryExecutor(query);
+        
+        try{
+            while(rsIngredients.next()){
+                ingredients.add(new Ingredient(rsIngredients.getInt("i_id"), rsIngredients.getString("name"), rsIngredients.getInt("price")));
+            }
+            while(rs.next()){
+                pizza = new Pizza(rs.getInt("i_id"),rs.getString("p_name"),rs.getString("pate"),rs.getInt("basePrice"), ingredients);
+            }
+        } catch(Exception e ){
+            System.out.println(e.getMessage());
+        }
+        sqlManager.connectionClose();
+        return pizza;
+    }
+
+    public ArrayList<Pizza> findAll(){
+        sqlManager.connect();
+        ArrayList<Pizza> pizzas = new ArrayList<Pizza>();
+        ResultSet rs = sqlManager.selectInTable("pizzas", "*");
+        
+
+        try{
+            while(rs.next()){
+                String query = "SELECT i.i_id, i.name, i.price FROM ingredients AS i JOIN compositions AS c USING(i_id) WHERE c.pid=" + rs.getInt("p_id");
+                ResultSet rsIngredients = sqlManager.selectQueryExecutor(query);
+                ArrayList<Ingredient> ingredients = new ArrayList<Ingredient>();
+                while(rsIngredients.next()){
+                    ingredients.add(new Ingredient(rs.getInt(1), rs.getString(2), rs.getInt(3)));
+                }
+                pizzas.add(new Pizza(rs.getInt("p_id"), rs.getString("p_name"), rs.getString("pate"), rs.getInt("basePrice"), ingredients));
+            }
+        }catch(Exception e){
+            System.out.println(e.getMessage());
+        }
+
+        sqlManager.connectionClose();
+        return pizzas;
     }
 }

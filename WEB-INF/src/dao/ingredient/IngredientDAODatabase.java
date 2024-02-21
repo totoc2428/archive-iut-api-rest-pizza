@@ -19,7 +19,7 @@ public class IngredientDAODatabase implements IngredientDAO {
     public Ingredient findById(int id) {
         Ingredient ingredient = null;
 
-        ResultSet rs = sqlManager.selectInTableWhere("ingredients", "*", "id =" + id);
+        ResultSet rs = sqlManager.selectInTableWhere("ingredients", "*", "i_id =" + id);
         try {
             while (rs.next()) {
                 ingredient = new Ingredient(rs.getInt(1), rs.getString(2), rs.getInt(3));
@@ -64,7 +64,7 @@ public class IngredientDAODatabase implements IngredientDAO {
 
     @Override
     public boolean add(Ingredient ingredient) {
-        return sqlManager.insertInTable("ingredients", new String[] { "id", "name", "price" },
+        return sqlManager.insertInTable("ingredients", new String[] { "i_id", "name", "price" },
                 new String[] { (ingredient.getId() + ""), ingredient.getName(), (ingredient.getPrice() + "") });
 
     }

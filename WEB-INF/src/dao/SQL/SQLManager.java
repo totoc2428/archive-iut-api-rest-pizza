@@ -279,6 +279,18 @@ public class SQLManager {
         }
     }
 
+    public ResultSet selectQueryExecutor(String query){
+        ResultSet rs = null;
+        TerminalStyle.showInformation(query);
+        try{
+            PreparedStatement ps = con.prepareStatement(query);
+            rs = ps.executeQuery();
+        } catch(Exception e){
+            System.out.println(e.getMessage());
+        } 
+        return rs;
+    }
+
     /* commit */
 
     public void setAutoCommit(boolean value) {

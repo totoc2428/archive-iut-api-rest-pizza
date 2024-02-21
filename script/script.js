@@ -1,13 +1,24 @@
+window.onload = function () {
+    
 const url = "http://localhost:8080/sae401-pizza/";
-const token = document.querySelector("form.edit>input.token").a;
-console.log(token);
-const isAlterAuthorised = checkIsAutorisedToAlter(token);
-const isEditAuthorised = checkIsAutorisedToEdit(token);
+
+const token = document.querySelector('input[name=tokenKey]');
+
+let isAlterAuthorised = checkIsAutorisedToAlter(token.value);
+let isEditAuthorised = checkIsAutorisedToEdit(token.value);
+
+const tokenButton = document.querySelector('button.token');
+    tokenButton.addEventListener('click', function () {
+        isAlterAuthorised = checkIsAutorisedToAlter(token.value);
+        isEditAuthorised = checkIsAutorisedToEdit(token.value);
+        ingredientsTabsRequest();
+     });
+
 
 function checkIsAutorisedToEdit(tokenId) {
     let auto = false;
     if (!isAlterAuthorised) {
-        const autoUrl = url + "/authorization/check/" + tokenId;
+        const autoUrl = url + "authorization/check/" + tokenId;
         fetch(autoUrl).then(response => {
             return response.json();
         }
@@ -24,7 +35,7 @@ function checkIsAutorisedToEdit(tokenId) {
 function checkIsAutorisedToAlter(tokenId) {
     let auto = false;
 
-    const autoUrl = url + "/authorization/check/" + tokenId;
+    const autoUrl = url + "authorization/check/" + tokenId;
     fetch(autoUrl).then(response => {
         return response.json();
     }
@@ -70,3 +81,4 @@ function insertIngredientsInTable(ingredientsTab) {
 }
 
 ingredientsTabsRequest();
+}

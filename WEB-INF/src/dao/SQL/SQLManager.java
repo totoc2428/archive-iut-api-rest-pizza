@@ -233,6 +233,27 @@ public class SQLManager {
         }
     }
 
+    /* DELETE IN TABLE */
+    public ResultSet deleteInTableWhere(String table, String condition) {
+        try {
+            java.sql.Statement stmt = con.createStatement();
+
+            TerminalStyle.showWarning("Warning ! You will delete data !");
+
+            String request = "DELETE FROM " + table + " WHERE " + condition;
+            TerminalStyle.showInformation(" Try : ' " + request + " ' SQL request.");
+
+            ResultSet rs = stmt.executeQuery(request);
+
+            TerminalStyle.showDone("The delete resquest is done.");
+
+            return rs;
+        } catch (SQLException e) {
+            TerminalStyle.showError(e.getMessage());
+            return null;
+        }
+    }
+
     /* INSERT IN TABLE */
     public boolean insertInTable(String nomTable, String[] valuesNames, String[] values) {
         TerminalStyle.showWarning("Warning ! Begin a insert request !");
@@ -265,6 +286,7 @@ public class SQLManager {
                     } catch (Exception e2) {
                         TerminalStyle.showError("Error not a  double ! " + e.getMessage());
                         ps.setString(i + 1, values[i]);
+                        TerminalStyle.showInformation("Element saved as a String.");
                     }
                 }
             }

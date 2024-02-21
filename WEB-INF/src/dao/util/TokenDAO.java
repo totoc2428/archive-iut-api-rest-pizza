@@ -20,10 +20,10 @@ public class TokenDAO {
     public RESAPIToken findById(String id) {
         sqlManager.connect();
         RESAPIToken resapiToken = null;
-        ResultSet rs = sqlManager.selectInTableWhere(TableName, "*", "id='" + id + "'");
+        ResultSet rs = sqlManager.selectInTableWhere(TableName, "*", " id ='" + id + "'");
         try {
             while (rs.next()) {
-                resapiToken = new RESAPIToken(RESAPITokenLevel.valueOf(rs.getString(1)), rs.getString(0));
+                resapiToken = new RESAPIToken(RESAPITokenLevel.valueOf(rs.getString(2)), rs.getString(1));
             }
         } catch (SQLException e) {
             TerminalStyle.showError(e.getMessage());
@@ -39,9 +39,10 @@ public class TokenDAO {
         ArrayList<RESAPIToken> tokens = new ArrayList<RESAPIToken>();
 
         ResultSet rs = sqlManager.selectInTable(TableName, "*");
+
         try {
             while (rs.next()) {
-                tokens.add(new RESAPIToken(RESAPITokenLevel.valueOf(rs.getString(1)), rs.getString(0)));
+                tokens.add(new RESAPIToken(RESAPITokenLevel.valueOf(rs.getString(2)), rs.getString(1)));
             }
         } catch (SQLException e) {
             TerminalStyle.showError(e.getMessage());

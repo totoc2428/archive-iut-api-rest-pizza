@@ -1,5 +1,6 @@
 const url = "http://localhost:8080/sae401-pizza/";
-const token = document.querySelector(".edit").querySelector(".token").value;
+const token = document.querySelector("form.edit>input.token").a;
+console.log(token);
 const isAlterAuthorised = checkIsAutorisedToAlter(token);
 const isEditAuthorised = checkIsAutorisedToEdit(token);
 

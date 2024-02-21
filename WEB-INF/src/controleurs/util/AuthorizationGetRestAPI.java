@@ -10,6 +10,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import dao.SQL.terminal.TerminalStyle;
 import dao.util.TokenDAO;
 import dto.util.RESAPIToken;
+import dto.util.RESAPITokenLevel;
 import io.jsonwebtoken.io.IOException;
 
 @WebServlet("/authorization/get/*")
@@ -46,14 +47,17 @@ public class AuthorizationGetRestAPI extends HttpServlet {
             String paramter = splits[1];
             RESAPIToken resApiToken = null;
             switch (paramter) {
+                case "4":
+                    resApiToken = RESAPIToken.generate(RESAPITokenLevel.LEVEL_4, tokenDAO.findAll());
+                    break;
                 case "3":
-                    resApiToken = RESAPIToken.generate(3, tokenDAO.findAll());
+                    resApiToken = RESAPIToken.generate(RESAPITokenLevel.LEVEL_3, tokenDAO.findAll());
                     break;
                 case "2":
-                    resApiToken = RESAPIToken.generate(2, tokenDAO.findAll());
+                    resApiToken = RESAPIToken.generate(RESAPITokenLevel.LEVEL_2, tokenDAO.findAll());
                     break;
                 default:
-                    resApiToken = RESAPIToken.generate(1, tokenDAO.findAll());
+                    resApiToken = RESAPIToken.generate(RESAPITokenLevel.LEVEL_1, tokenDAO.findAll());
                     break;
             }
             try {

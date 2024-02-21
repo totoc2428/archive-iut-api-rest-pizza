@@ -22,9 +22,7 @@ public class RESAPIToken {
         return id;
     }
 
-    public static RESAPIToken generate(int level, ArrayList<RESAPIToken> tokens) {
-        RESAPITokenLevel resapiTokenLevel = level == 3 ? RESAPITokenLevel.LEVEL_3
-                : level == 2 ? RESAPITokenLevel.LEVEL_2 : RESAPITokenLevel.LEVEL_1;
+    public static RESAPIToken generate(RESAPITokenLevel resapiTokenLevel, ArrayList<RESAPIToken> tokens) {
 
         String id = HashGenerator.generateRandomHash();
         RESAPIToken resapiToken = new RESAPIToken(resapiTokenLevel, id);
@@ -35,4 +33,10 @@ public class RESAPIToken {
 
         return resapiToken;
     }
+
+    @Override
+    public String toString() {
+        return "RESAPIToken [level=" + level + ", id=" + id + "]";
+    }
+
 }

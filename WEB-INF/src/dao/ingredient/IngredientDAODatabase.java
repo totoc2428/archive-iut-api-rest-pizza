@@ -8,19 +8,19 @@ import dao.SQL.SQLManager;
 import dao.SQL.terminal.TerminalStyle;
 import dto.ingredient.Ingredient;
 
-public class IngredientDAODatabase implements IngredientDAO {
+public class IngredientDAODatabase {
     private SQLManager sqlManager;
+    private final static String TABLE_NAME = "ingredients";
 
     public IngredientDAODatabase() {
         sqlManager = new SQLManager();
     }
 
-    @Override
     public Ingredient findById(int id) {
         sqlManager.connect();
         Ingredient ingredient = null;
 
-        ResultSet rs = sqlManager.selectInTableWhere("ingredients", "*", "i_id =" + id);
+        ResultSet rs = sqlManager.selectInTableWhere(TABLE_NAME, "*", "i_id =" + id);
         try {
             while (rs.next()) {
                 ingredient = new Ingredient(rs.getInt(1), rs.getString(2), rs.getInt(3));
@@ -38,7 +38,7 @@ public class IngredientDAODatabase implements IngredientDAO {
         sqlManager.connect();
         Ingredient ingredient = null;
 
-        ResultSet rs = sqlManager.selectInTableWhere("ingredients", "*", "i_id =" + id + " AND name ='" + name + "'");
+        ResultSet rs = sqlManager.selectInTableWhere(TABLE_NAME, "*", "i_id =" + id + " AND name ='" + name + "'");
         try {
             while (rs.next()) {
                 ingredient = new Ingredient(rs.getInt(1), rs.getString(2), rs.getInt(3));
@@ -52,7 +52,13 @@ public class IngredientDAODatabase implements IngredientDAO {
         return ingredient;
     }
 
-    @Override
+    public void removeIngredientById(int id) {
+        sqlManager.connect();
+        sqlManager.deleteInTableWhere(TABLE_NAME,
+                "i_id = " + id);
+        sqlManager.connectionClose();
+    }
+
     public ArrayList<Ingredient> findAll() {
         sqlManager.connect();
         ArrayList<Ingredient> ingredients = new ArrayList<Ingredient>();
@@ -70,10 +76,10 @@ public class IngredientDAODatabase implements IngredientDAO {
         return ingredients;
     }
 
-    @Override
     public boolean add(Ingredient ingredient) {
         sqlManager.connect();
-        boolean added = sqlManager.insertInTable("ingredients", new String[] { "id", "name", "price" },
+        boolean added = sqlManager.insertInTable(
+                TABLE_NAME, new String[] { "i_id", "name", "price" },
                 new String[] { (ingredient.getId() + ""), ingredient.getName(), (ingredient.getPrice() + "") });
         sqlManager.connectionClose();
         return added;

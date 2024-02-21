@@ -12,7 +12,6 @@ import javax.servlet.http.HttpServletResponse;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import dao.SQL.terminal.TerminalStyle;
-import dao.ingredient.IngredientDAO;
 import dao.ingredient.IngredientDAODatabase;
 import dao.util.TokenDAO;
 import dto.ingredient.Ingredient;
@@ -21,15 +20,16 @@ import io.jsonwebtoken.io.IOException;
 
 @WebServlet("/ingredients/*")
 public class IngredientRestApi extends HttpServlet {
+    private final static String CONTENT_TYPE = "application/json;charset=UTF-8";
+    IngredientDAODatabase ingredientDAO = new IngredientDAODatabase();
 
     public void doGet(HttpServletRequest req, HttpServletResponse res)
             throws ServletException, IOException, java.io.IOException {
-        res.setContentType("application/json;charset=UTF-8");
+        res.setContentType(CONTENT_TYPE);
 
         if (isGetAuthorised(req, res)) {
             ObjectMapper objectMapper = new ObjectMapper();
             String info = req.getPathInfo();
-            IngredientDAO ingredientDAO = new IngredientDAODatabase();
 
             if (info == null || info.equals("/")) {
                 ArrayList<Ingredient> l = ingredientDAO.findAll();
@@ -37,9 +37,6 @@ public class IngredientRestApi extends HttpServlet {
                 res.getWriter().print(jsonstring);
             } else {
                 String[] splits = info.split("/");
-                if (splits.length != 2) {
-                    res.sendError(HttpServletResponse.SC_BAD_REQUEST);
-                }
                 String id = splits[1];
                 Ingredient i = null;
                 try {
@@ -66,7 +63,7 @@ public class IngredientRestApi extends HttpServlet {
 
     public void doPost(HttpServletRequest req, HttpServletResponse res)
             throws ServletException, IOException, java.io.IOException {
-        res.setContentType("application/json;charset=UTF-8");
+        res.setContentType(CONTENT_TYPE);
         if (isPostAuthorised(req, res)) {
             addElement(req, res);
         } else {
@@ -89,8 +86,6 @@ public class IngredientRestApi extends HttpServlet {
     private void addElement(HttpServletRequest req, HttpServletResponse res) {
         ObjectMapper objectMapper = new ObjectMapper();
         String info = req.getPathInfo();
-
-        IngredientDAO ingredientDAO = new IngredientDAODatabase();
 
         if (info == null || info.equals("/")) {
 
@@ -119,5 +114,35 @@ public class IngredientRestApi extends HttpServlet {
             }
 
         }
+    }
+
+    /////////////////////////////// DELETE ////////////////////////////////
+    @Override
+    public void doDelete(HttpServletRequest req, HttpServletResponse res) {
+        res.setContentType("application/json;charset=UTF-8");
+        if (isDeleteAuthorized(req, res)) {
+            String info = req.getPathInfo();
+            String id = info.split("/")[1];
+            ingredientDAO.removeIngredientById(Integer.parseInt(id));
+        } else {
+            try {
+                res.sendError(HttpServletResponse.SC_UNAUTHORIZED);
+            } catch (java.io.IOException e) {
+                TerminalStyle.showError(e.getMessage());
+            }
+        }
+    }
+
+    private boolean isDeleteAuthorized(HttpServletRequest req, HttpServletResponse res) {
+        boolean isValid = false;
+        String tokenId = req.getParameter("key");
+        TokenDAO tokenDAO = new TokenDAO();
+        RESAPIToken resapiToken = tokenDAO.findById(tokenId);
+        System.out.println(resapiToken);
+        if (resapiToken != null) {
+            isValid = resapiToken.getlevel().isDeleteAuthorized();
+        }
+
+        return isValid;
     }
 }

@@ -31,6 +31,21 @@ public class IngredientDAODatabase implements IngredientDAO {
         return ingredient;
     }
 
+    public Ingredient findByIdAndName(int id, String name) {
+        Ingredient ingredient = null;
+
+        ResultSet rs = sqlManager.selectInTableWhere("ingredients", "*", "i_id =" + id + " AND name ='" + name + "'");
+        try {
+            while (rs.next()) {
+                ingredient = new Ingredient(rs.getInt(1), rs.getString(2), rs.getInt(3));
+            }
+        } catch (SQLException e) {
+            TerminalStyle.showError(e.getMessage());
+        }
+
+        return ingredient;
+    }
+
     @Override
     public ArrayList<Ingredient> findAll() {
         ArrayList<Ingredient> ingredients = new ArrayList<Ingredient>();

@@ -17,6 +17,11 @@ public class SQLManager {
     public static SQLDriver sqlDriver = SQLDriver.POSTGRESQL;
     public Connection con;
 
+    private String urlMachine;
+    private String urlBase;
+    private String userName;
+    private String pwd;
+
     public SQLManager() {
         this(sqlDriver.getDefaultMachineName(), sqlDriver.getDefaultBaseName(), sqlDriver.getDefaultUserName(),
                 sqlDriver.getDefaultUserPassord());
@@ -24,7 +29,10 @@ public class SQLManager {
 
     public SQLManager(String urlMachine, String urlBase, String name, String pwd) {
         importDriver();
-        con = setup(urlMachine, urlBase, name, pwd);
+        this.urlMachine = urlMachine;
+        this.urlBase = urlBase;
+        this.userName = name;
+        this.pwd = pwd;
     }
 
     public void initConfig(String file) {
@@ -79,6 +87,10 @@ public class SQLManager {
     public Connection setup(String urlMachine, String urlBase, String name, String pwd) {
         String url = "jdbc:" + sqlDriver.getAdress() + "://" + urlMachine + "/" + urlBase;
         return makeConnection(url, name, pwd);
+    }
+
+    public void connect() {
+        con = setup(urlMachine, urlBase, userName, pwd);
     }
 
     private void initDriver(String name) {

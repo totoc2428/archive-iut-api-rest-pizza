@@ -2,6 +2,7 @@ package controleurs.ingredient;
 
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
+import java.util.ArrayList;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -18,20 +19,62 @@ import dto.ingredient.Ingredient;
 import dto.util.RESAPIToken;
 import io.jsonwebtoken.io.IOException;
 
-@WebServlet("/ingredients/add/")
-public class IngredientAddRestApi extends HttpServlet {
+@WebServlet("/ingredients/*")
+public class IngredientRestApi extends HttpServlet {
+
+    public void doGet(HttpServletRequest req, HttpServletResponse res)
+            throws ServletException, IOException, java.io.IOException {
+        res.setContentType("application/json;charset=UTF-8");
+
+        if (isGetAuthorised(req, res)) {
+            ObjectMapper objectMapper = new ObjectMapper();
+            String info = req.getPathInfo();
+            IngredientDAO ingredientDAO = new IngredientDAODatabase();
+
+            if (info == null || info.equals("/")) {
+                ArrayList<Ingredient> l = ingredientDAO.findAll();
+                String jsonstring = objectMapper.writeValueAsString(l);
+                res.getWriter().print(jsonstring);
+            } else {
+                String[] splits = info.split("/");
+                if (splits.length != 2) {
+                    res.sendError(HttpServletResponse.SC_BAD_REQUEST);
+                }
+                String id = splits[1];
+                Ingredient i = null;
+                try {
+
+                    i = ingredientDAO.findById(Integer.parseInt(id));
+                } catch (Exception e) {
+                    TerminalStyle.showError(e.getMessage());
+                    i = ingredientDAO.findById(Integer.parseInt(id));
+                }
+
+                if (i == null) {
+                    res.sendError(HttpServletResponse.SC_NOT_FOUND);
+                }
+                res.getWriter().print(objectMapper.writeValueAsString(i));
+            }
+        }
+    }
+
+    private boolean isGetAuthorised(HttpServletRequest req, HttpServletResponse res) {
+        return true;
+    }
+
+    /////////////////////////////// POST////////////////////////////////
 
     public void doPost(HttpServletRequest req, HttpServletResponse res)
             throws ServletException, IOException, java.io.IOException {
         res.setContentType("application/json;charset=UTF-8");
-        if (isAuthorised(req, res)) {
+        if (isPostAuthorised(req, res)) {
             addElement(req, res);
         } else {
             res.sendError(HttpServletResponse.SC_UNAUTHORIZED);
         }
     }
 
-    private boolean isAuthorised(HttpServletRequest req, HttpServletResponse res) {
+    private boolean isPostAuthorised(HttpServletRequest req, HttpServletResponse res) {
         boolean isValid = false;
         String tokenId = req.getParameter("key");
         TokenDAO tokenDAO = new TokenDAO();

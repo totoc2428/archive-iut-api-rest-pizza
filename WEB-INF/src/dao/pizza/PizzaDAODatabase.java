@@ -2,6 +2,7 @@ package dao.pizza;
 
 import java.sql.ResultSet;
 import java.util.ArrayList;
+import java.util.List;
 
 import dao.SQL.SQLManager;
 import dto.ingredient.Ingredient;
@@ -36,7 +37,7 @@ public class PizzaDAODatabase {
         return pizza;
     }
 
-    public ArrayList<Pizza> findAll(){
+    public List<Pizza> findAll(){
         sqlManager.connect();
         ArrayList<Pizza> pizzas = new ArrayList<Pizza>();
         ResultSet rs = sqlManager.selectInTable("pizzas", "*");

@@ -43,7 +43,7 @@ public class AuthorizationGetRestAPI extends HttpServlet {
                     TerminalStyle.showError(e.getMessage());
                 }
             }
-            String paramter = splits[2];
+            String paramter = splits[1];
             RESAPIToken resApiToken = null;
             switch (paramter) {
                 case "3":
@@ -57,6 +57,7 @@ public class AuthorizationGetRestAPI extends HttpServlet {
                     break;
             }
             try {
+                tokenDAO.add(resApiToken);
                 res.getWriter().print(objectMapper.writeValueAsString(resApiToken));
             } catch (java.io.IOException e) {
                 TerminalStyle.showError(e.getMessage());

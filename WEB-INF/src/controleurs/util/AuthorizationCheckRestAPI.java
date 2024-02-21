@@ -60,7 +60,7 @@ public class AuthorizationCheckRestAPI extends HttpServlet {
                 TerminalStyle.showError(e.getMessage());
             }
         }
-        String id = splits[2];
+        String id = splits[1];
         RESAPIToken i = tokenDAO.findById(id);
         if (i == null) {
             try {

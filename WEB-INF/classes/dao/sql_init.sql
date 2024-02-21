@@ -1,6 +1,7 @@
 DROP TABLE IF EXISTS compositions;
 DROP TABLE IF EXISTS pizzas;
 DROP TABLE IF EXISTS ingredients;
+DROP TABLE IF EXISTS tokens;
 
 CREATE TABLE ingredients(
     i_id int primary key, 

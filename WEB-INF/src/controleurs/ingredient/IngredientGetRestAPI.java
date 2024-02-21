@@ -35,7 +35,7 @@ public class IngredientGetRestAPI extends HttpServlet {
             if (splits.length != 2) {
                 res.sendError(HttpServletResponse.SC_BAD_REQUEST);
             }
-            String id = splits[2];
+            String id = splits[1];
             Ingredient i = ingredientDAO.findById(Integer.parseInt(id));
             if (i == null) {
                 res.sendError(HttpServletResponse.SC_NOT_FOUND);

@@ -23,12 +23,13 @@ public class RESAPIToken {
     }
 
     public static RESAPIToken generate(int level, ArrayList<RESAPIToken> tokens) {
-        RESAPIToken resapiToken = null;
         RESAPITokenLevel resapiTokenLevel = level == 3 ? RESAPITokenLevel.LEVEL_3
                 : level == 2 ? RESAPITokenLevel.LEVEL_2 : RESAPITokenLevel.LEVEL_1;
 
-        while (!tokens.contains(resapiToken)) {
-            String id = HashGenerator.generateRandomHash();
+        String id = HashGenerator.generateRandomHash();
+        RESAPIToken resapiToken = new RESAPIToken(resapiTokenLevel, id);
+        while (tokens.contains(resapiToken)) {
+            id = HashGenerator.generateRandomHash();
             resapiToken = new RESAPIToken(resapiTokenLevel, id);
         }
 

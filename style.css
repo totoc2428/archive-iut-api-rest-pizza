@@ -35,6 +35,10 @@ button {
     transition-duration: 0.5s;
 }
 
+td button{
+    margin: 0.125rem;
+}
+
 button:hover {
     transition: all;
     transition-duration: 0.5s;
@@ -89,7 +93,7 @@ table thead {
 }
 
 table td {
-    padding: 1rem;
+    padding: 0rem;
     border-radius: 0rem;
 
 }

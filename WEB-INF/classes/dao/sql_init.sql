@@ -16,6 +16,7 @@ INSERT INTO ingredients VALUES (3,'chorizo',6);
 INSERT INTO ingredients VALUES (4,'lardons',25);
 INSERT INTO ingredients VALUES (5,'aubergines',10);
 INSERT INTO ingredients VALUES (6,'champignons',4);
+INSERT INTO ingredients VALUES (7, 'fromage', 2);
 
 
 CREATE TABLE pizzas(
@@ -43,3 +44,15 @@ INSERT INTO tokens VALUES ('933845da78cf4fbba37365cf0f48d4e4','LEVEL_1');
 INSERT INTO tokens VALUES ('f2962d355fb8d610bdd224b7ae5d490a','LEVEL_2');
 INSERT INTO tokens VALUES ('f50e7aaeffb75d2576e15184163929f8','LEVEL_3');
 INSERT INTO tokens VALUES ('d1049e08363631e11367c606488b40df','LEVEL_4');
+
+INSERT INTO pizzas VALUES (1,'margarita','classique',9);
+INSERT INTO pizzas VALUES (2,'reine', 'classique', 8);
+INSERT INTO pizzas VALUES (3,'veggie','sans gluten', 10);
+INSERT INTO pizzas VALUES (4,'carnivore','fourée',12);
+
+INSERT INTO compositions VALUES (1, 4);
+INSERT INTO compositions VALUES (1, 7);
+INSERT INTO compositions VALUES (1, 3);
+INSERT INTO compositions VALUES (4, 3);
+INSERT INTO compositions VALUES (4, 1);
+INSERT INTO compositions VALUES (4, 7);

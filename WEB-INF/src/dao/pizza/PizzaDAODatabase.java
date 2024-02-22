@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import dao.SQL.SQLManager;
+import dao.SQL.terminal.TerminalStyle;
 import dto.ingredient.Ingredient;
 import dto.pizza.Pizza;
 
@@ -28,10 +29,10 @@ public class PizzaDAODatabase {
                 ingredients.add(new Ingredient(rsIngredients.getInt("i_id"), rsIngredients.getString("name"), rsIngredients.getInt("price")));
             }
             while(rs.next()){
-                pizza = new Pizza(rs.getInt("i_id"),rs.getString("p_name"),rs.getString("pate"),rs.getInt("basePrice"), ingredients);
+                pizza = new Pizza(rs.getInt("p_id"),rs.getString("p_name"),rs.getString("pate"),rs.getInt("basePrice"), ingredients);
             }
         } catch(Exception e ){
-            System.out.println(e.getMessage());
+            TerminalStyle.showError(e.getMessage());
         }
         sqlManager.connectionClose();
         return pizza;
@@ -45,16 +46,16 @@ public class PizzaDAODatabase {
 
         try{
             while(rs.next()){
-                String query = "SELECT i.i_id, i.name, i.price FROM ingredients AS i JOIN compositions AS c USING(i_id) WHERE c.pid=" + rs.getInt("p_id");
+                String query = "SELECT i.i_id, i.name, i.price FROM ingredients AS i JOIN compositions AS c USING(i_id) WHERE c.p_id=" + rs.getInt("p_id");
                 ResultSet rsIngredients = sqlManager.selectQueryExecutor(query);
                 ArrayList<Ingredient> ingredients = new ArrayList<Ingredient>();
                 while(rsIngredients.next()){
-                    ingredients.add(new Ingredient(rs.getInt(1), rs.getString(2), rs.getInt(3)));
+                    ingredients.add(new Ingredient(rsIngredients.getInt(1), rsIngredients.getString(2), rsIngredients.getInt(3)));
                 }
                 pizzas.add(new Pizza(rs.getInt("p_id"), rs.getString("p_name"), rs.getString("pate"), rs.getInt("basePrice"), ingredients));
             }
         }catch(Exception e){
-            System.out.println(e.getMessage());
+            TerminalStyle.showError(e.getMessage());
         }
 
         sqlManager.connectionClose();

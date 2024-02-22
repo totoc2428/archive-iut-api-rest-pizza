@@ -18,8 +18,11 @@ public class Pizza {
         this.p_id = p_id;
         this.name = name;
         this.pate = pate;
-        this.price = price;
         this.ingredients = ingredients;
+        this.price = 0;
+        for(Ingredient i: ingredients){
+            this.price += i.getPrice();
+        }
     }
 
     public int getP_id() {

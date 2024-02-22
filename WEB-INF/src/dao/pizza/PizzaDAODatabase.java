@@ -61,4 +61,24 @@ public class PizzaDAODatabase {
         sqlManager.connectionClose();
         return pizzas;
     }
+
+    public boolean add(Pizza pizza){
+        sqlManager.connect();
+        if(!sqlManager.insertInTable("pizzas", new String[]{"p_id", "p_name", "pate", "basePrice"}, new String[]{(pizza.getP_id() + ""), (pizza.getName()), (pizza.getPate()), (pizza.getPrice() + "")})){
+            sqlManager.connectionClose();
+            return false;
+        }
+        for(Ingredient ingredient : pizza.getIngredients()){
+            if(!sqlManager.insertInTable("ingredients", new String[]{"i_id", "name", "price"}, new String[]{(ingredient.getId() + ""),(ingredient.getName()),(ingredient.getPrice() + "")})){
+                sqlManager.connectionClose();
+                return false;
+            }
+            if(!sqlManager.insertInTable("compositions", new String[]{"p_id","i_id"}, new String[]{(pizza.getP_id() + ""), (ingredient.getId() + "")})){
+                return false;
+            }
+        }
+
+        sqlManager.connectionClose();
+        return true;
+    }
 }

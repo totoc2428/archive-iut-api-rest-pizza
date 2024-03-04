@@ -85,4 +85,16 @@ public class IngredientDAODatabase {
         return added;
     }
 
+    public boolean edit(Ingredient ingredient) {
+        if (findById(ingredient.getId()) != null) {
+            sqlManager.connect();
+            sqlManager.selectQueryExecutor("UPDATE " + TABLE_NAME + " SET name='" + ingredient.getName() + "', price="
+                    + ingredient.getPrice());
+
+            return true;
+        }
+
+        return false;
+    }
+
 }

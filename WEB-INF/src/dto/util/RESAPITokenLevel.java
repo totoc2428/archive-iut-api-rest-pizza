@@ -10,6 +10,7 @@ public enum RESAPITokenLevel {
     private boolean getAuthorized;
     private boolean deleteAuthorized;
     private boolean alterAuthorized;
+    private boolean patchAuthorized;
 
     private RESAPITokenLevel(boolean getAuthorized, boolean postAuthorized, boolean deleteAuthorized,
             boolean alterAuthorized) {
@@ -17,6 +18,7 @@ public enum RESAPITokenLevel {
         this.postAuthorized = postAuthorized;
         this.deleteAuthorized = deleteAuthorized;
         this.alterAuthorized = alterAuthorized;
+        this.patchAuthorized = alterAuthorized;
     }
 
     public boolean isGetAuthorized() {
@@ -35,4 +37,7 @@ public enum RESAPITokenLevel {
         return alterAuthorized;
     }
 
+    public boolean isPatchAuthorized() {
+        return patchAuthorized;
+    }
 }

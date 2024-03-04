@@ -23,6 +23,7 @@ public class IngredientRestApi extends HttpServlet {
     private final static String CONTENT_TYPE = "application/json;charset=UTF-8";
     IngredientDAODatabase ingredientDAO = new IngredientDAODatabase();
 
+    /////////////////////////////// GET ////////////////////////////////
     public void doGet(HttpServletRequest req, HttpServletResponse res)
             throws ServletException, IOException, java.io.IOException {
         res.setContentType(CONTENT_TYPE);
@@ -145,4 +146,38 @@ public class IngredientRestApi extends HttpServlet {
 
         return isValid;
     }
+
+    /////////////////////////////// PATCH ////////////////////////////////
+
+    @Override
+    public void service(HttpServletRequest req, HttpServletResponse res) {
+        doPatch(req, res);
+    }
+
+    private void doPatch(HttpServletRequest req, HttpServletResponse res) {
+        if (isPatchAuthorized(req, res)) {
+            Ingredient ingredient = null;// TODO finir le patch
+            ingredientDAO.edit(ingredient);
+        } else {
+            try {
+                res.sendError(HttpServletResponse.SC_UNAUTHORIZED);
+            } catch (java.io.IOException e) {
+                TerminalStyle.showError(e.getMessage());
+            }
+        }
+    }
+
+    private boolean isPatchAuthorized(HttpServletRequest req, HttpServletResponse res) {
+        boolean isValid = false;
+        String tokenId = req.getParameter("key");
+        TokenDAO tokenDAO = new TokenDAO();
+        RESAPIToken resapiToken = tokenDAO.findById(tokenId);
+        System.out.println(resapiToken);
+        if (resapiToken != null) {
+            isValid = resapiToken.getlevel().isPatchAuthorized();
+        }
+
+        return isValid;
+    }
+
 }

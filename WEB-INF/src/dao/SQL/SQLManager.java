@@ -301,14 +301,15 @@ public class SQLManager {
         }
     }
 
+    /* QUERY */
     public ResultSet selectQueryExecutor(String query){
         ResultSet rs = null;
-        TerminalStyle.showInformation(query);
+        TerminalStyle.showInformation(" Try : ' " + query + " ' SQL request.");
         try{
             PreparedStatement ps = con.prepareStatement(query);
             rs = ps.executeQuery();
         } catch(Exception e){
-            System.out.println(e.getMessage());
+            TerminalStyle.showError(e.getMessage());
         } 
         return rs;
     }

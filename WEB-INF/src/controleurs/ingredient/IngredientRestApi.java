@@ -9,8 +9,6 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-import org.apache.jasper.tagplugins.jstl.core.If;
-
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import controleurs.HttpPatchServelet;

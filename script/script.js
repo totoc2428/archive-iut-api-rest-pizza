@@ -1,6 +1,8 @@
 const url = "http://localhost:8080/sae401-pizza/";
 
-let isEditAuthorised = false;
+let isGetAuthorised = true;
+let isPostAuthorised = false;
+let isDeletedAuthorised = false;
 let isAlterAuthorised = false;
 let token = "";
 
@@ -20,49 +22,59 @@ function initAuthorizations() {
     //first init
     token = authorizationSectionFormTokenInput.value;
     checkValueOfAutorisation(token);
-    
+
     //add event init
     authorizationSectionFormTokenSubmit.addEventListener('click', event => {
-        event.preventDefault();   
-        
+        event.preventDefault();
+
         token = authorizationSectionFormTokenInput.value;
         checkValueOfAutorisation(token);
-        
+
         initIngredients();
     });
 
 
-    
+
 }
 
 async function checkValueOfAutorisation(tokenId) {
-    console.log(tokenId);
+    isGetAuthorised = await checkIsAutorisedToGet(tokenId);
+    isPostAuthorised = await checkIsAutorisedToAlter(tokenId);
+    isDeletedAuthorised = await checkIsAutorisedToDelete(tokenId);
     isAlterAuthorised = await checkIsAutorisedToAlter(tokenId);
-    isEditAuthorised = await checkIsAutorisedToEdit(tokenId);
-    
+
 }
 
-async function checkIsAutorisedToEdit(tokenId) {
-  const autoUrl = url + "authorization/check/" + tokenId;
-  try {
-    const response = await fetch(autoUrl);
-    const jsonResponse = await response.json();
-    return jsonResponse.level.includes("LEVEL_1");
-  } catch (error) {
-    return false;
-  }
+async function checkIsAutorisedToGet(tokenId) {
+    return checkIsAutorisedToLevel(tokenId, "LEVEL_1") || checkIsAutorisedToLevel(tokenId, "LEVEL_2") || checkIsAutorisedToLevel(tokenId, "LEVEL_3") || checkIsAutorisedToLevel(tokenId, "LEVEL_4");
+}
+
+async function checkIsAutorisedToPost(tokenId) {
+    return checkIsAutorisedToLevel(tokenId, "LEVEL_2") || checkIsAutorisedToLevel(tokenId, "LEVEL_3") || checkIsAutorisedToLevel(tokenId, "LEVEL_4");
+}
+
+async function checkIsAutorisedToDelete(tokenId) {
+    return checkIsAutorisedToLevel(tokenId, "LEVEL_3") || checkIsAutorisedToLevel(tokenId, "LEVEL_4");
+
 }
 
 async function checkIsAutorisedToAlter(tokenId) {
+    return checkIsAutorisedToLevel(tokenId, "LEVEL_4");
+}
+
+
+async function checkIsAutorisedToLevel(tokenId, level) {
     const autoUrl = url + "authorization/check/" + tokenId;
     try {
         const response = await fetch(autoUrl);
         const jsonResponse = await response.json();
-        return jsonResponse.level.includes("LEVEL_3") && jsonResponse.level.includes("LEVEL_4");
+        return jsonResponse.level.includes(level);
     } catch (error) {
         return false;
     }
 }
+
+
 
 ////INGREDIENTS
 function initIngredients() {
@@ -72,10 +84,10 @@ function initIngredients() {
     console.log("alter :" + isAlterAuthorised);
 
     const ingredientsSection = document.querySelector('section.ingredients');
-    
+
     //ingredients data table :
     const ingredientsData = ingredientsSection.querySelector('div.data');
-    const  ingredientsDataReload = ingredientsData.querySelector('button.reload');
+    const ingredientsDataReload = ingredientsData.querySelector('button.reload');
     const ingredientDataTab = ingredientsData.querySelector('table');
     //do init request
     ingredientsTabRequest(ingredientDataTab);
@@ -111,39 +123,45 @@ function ingredientsTabRequest(ingredientDataTab) {
     fetch(ingredientsUrl).then(response => {
         return response.json();
     }).then(json => {
-        renderIngredientsTab(json,ingredientDataTab);
+        renderIngredientsTab(json, ingredientDataTab);
     }).catch(e => console.log("error " + e));
 }
 
 //render the ingredients in html tab
-function renderIngredientsTab(ingredientsTab,ingredientDataTab) {
-    const thead = ingredientDataTab.querySelector("thead");
-    const tbody = ingredientDataTab.querySelector("tbody");
-    
-    
-    if (isEditAuthorised) {
-        thead.querySelector("tr").innerHTML = "<td>ID</td><td>Nom</td><td>Prix</td><td>✏️ Editer</td><td>🗑️ Supprimer</td>";
+function renderIngredientsTab(ingredientsTab, ingredientHtmlTab) {
+    const thead = ingredientHtmlTab.querySelector("thead");
+    const tbody = ingredientHtmlTab.querySelector("tbody");
+
+    let headHtml = "<td>ID</td><td>Nom</td><td>Prix</td>";
+    if (isDeletedAuthorised) {
+        headHtml += "<td>❌ Supprimer</td>";
     }
+    if (isAlterAuthorised) {
+        headHtml += "<td>✏️ Modifier</td>";
+    }
+    thead.innerHTML = headHtml;
 
     let html = "";
     for (let i = 0; i < ingredientsTab.length; i++) {
         html += "<tr><td>" + ingredientsTab[i].id + "</td>";
         html += "<td>" + ingredientsTab[i].name + "</td>";
         html += "<td>" + ingredientsTab[i].price + "</td>";
-        if (isEditAuthorised) {
-            html += "<td><button class='ingredient edit' value='"+i+"'>✏️ Editer</button></td><td><button class='ingredient edit del' value='"+i+"'>🗑️ Supprimer</button></td>";
+        if (isDeletedAuthorised) {
+            html += "<td><button class='ingredient del' value='" + i + "'>❌ Supprimer</button></td>";
+        }
+        if (isAlterAuthorised) {
+            html += "<td><button class='ingredient edit' value='" + i + "'>✏️ Modifier</button></td>";
         }
         html += "</tr>";
     }
-    
+
     tbody.innerHTML = html;
 
 }
 
-
 //add ingredients with post request
 function addIngredientsInTable(ingredientsAddForm) {
-        
+
     const addIId = ingredientsAddForm.querySelector('input[name=i_id]');
     const addName = ingredientsAddForm.querySelector('input[name=name]');
     const addPrice = ingredientsAddForm.querySelector('input[name=price]');
@@ -152,7 +170,7 @@ function addIngredientsInTable(ingredientsAddForm) {
 
     xhr.open("POST", url + "ingredients/?key=" + token);
     xhr.setRequestHeader("Content-Type", "application/json");
-    
+
     const ingredient = {
         id: addIId.value,
         name: addName.value,
@@ -160,4 +178,61 @@ function addIngredientsInTable(ingredientsAddForm) {
     }
 
     xhr.send(JSON.stringify(ingredient));
+}
+
+//delete ingredients with delete request 
+function deleteIngredientsInTable(ingredientHtmlTab) {
+    const ingredientDeletesButton = ingredientHtmlTab.querySelectorAll("button.ingredient.del");
+    ingredientDeletesButton.forEach(element => {
+        element.addEventListener('click', function () {
+            const i = element.value;
+            const xhr = new XMLHttpRequest();
+
+            xhr.open("DELETE", url + "pizza/" + i + "?key=" + token);
+            xhr.setRequestHeader("Content-Type", "application/json");
+            xhr.send();
+        })
+    });
+}
+
+function editIngredientsInTable(ingredientHtmlTab) {
+    const ingredientDeletesButton = ingredientHtmlTab.querySelectorAll("button.ingredient.edit");
+    ingredientDeletesButton.forEach(element => {
+        element.addEventListener('click', function () {
+            const i = element.value;
+            document.querySelector('section.listed').classList.add("hide");
+            const xhr = new XMLHttpRequest();
+
+            xhr.open("ALTER", url + "pizza/" + i + "?key=" + token);
+            xhr.setRequestHeader("Content-Type", "application/json");
+            xhr.send();
+        })
+    });
+}
+
+
+//PIZZA :
+
+//getAll the pizza :
+function pizzaTabRequest(pizzaTab) {
+    const pizzasUrl = url + "pizza"
+
+    fetch(pizzasUrl).then(response => {
+        return response.json();
+    }).then(json => {
+
+    });
+}
+
+function renderPizzaTab(pizzaTab, pizzaHtmlTab) {
+    const thead = pizzaHtmlTab.querySelector("thead");
+    const tbody = pizzaHtmlTab.querySelector("tbody");
+
+    let html = "";
+    if (isPostAuthorised) {
+
+    }
+    for (let i = 0; i < pizzaTab.length; i++) {
+        html += ""
+    }
 }

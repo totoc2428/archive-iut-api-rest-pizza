@@ -302,15 +302,15 @@ public class SQLManager {
     }
 
     /* QUERY */
-    public ResultSet selectQueryExecutor(String query){
+    public ResultSet selectQueryExecutor(String query) {
         ResultSet rs = null;
         TerminalStyle.showInformation(" Try : ' " + query + " ' SQL request.");
-        try{
+        try {
             PreparedStatement ps = con.prepareStatement(query);
             rs = ps.executeQuery();
-        } catch(Exception e){
+        } catch (Exception e) {
             TerminalStyle.showError(e.getMessage());
-        } 
+        }
         return rs;
     }
 

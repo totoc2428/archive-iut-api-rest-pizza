@@ -30,8 +30,8 @@ CREATE TABLE compositions(
     p_id int,
     i_id int,
     CONSTRAINT pk_compo PRIMARY KEY (p_id, i_id),
-    CONSTRAINT fk_pizzas FOREIGN KEY (p_id) REFERENCES pizzas(p_id),
-    CONSTRAINT fk_ingredients FOREIGN KEY (i_id) REFERENCES ingredients(i_id)
+    CONSTRAINT fk_pizzas FOREIGN KEY (p_id) REFERENCES pizzas(p_id) ON DELETE CASCADE,
+    CONSTRAINT fk_ingredients FOREIGN KEY (i_id) REFERENCES ingredients(i_id) ON DELETE CASCADE
 );
 
 CREATE TABLE tokens(

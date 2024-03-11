@@ -11,6 +11,8 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+
+import controleurs.HttpPatchServelet;
 import dao.SQL.terminal.TerminalStyle;
 import dao.ingredient.IngredientDAODatabase;
 import dao.util.TokenDAO;
@@ -19,11 +21,12 @@ import dto.util.RESAPIToken;
 import io.jsonwebtoken.io.IOException;
 
 @WebServlet("/ingredients/*")
-public class IngredientRestApi extends HttpServlet {
+public class IngredientRestApi extends HttpPatchServelet {
     private final static String CONTENT_TYPE = "application/json;charset=UTF-8";
     IngredientDAODatabase ingredientDAO = new IngredientDAODatabase();
 
     /////////////////////////////// GET ////////////////////////////////
+    @Override
     public void doGet(HttpServletRequest req, HttpServletResponse res)
             throws ServletException, IOException, java.io.IOException {
         res.setContentType(CONTENT_TYPE);
@@ -36,6 +39,7 @@ public class IngredientRestApi extends HttpServlet {
                 ArrayList<Ingredient> l = ingredientDAO.findAll();
                 String jsonstring = objectMapper.writeValueAsString(l);
                 res.getWriter().print(jsonstring);
+
             } else {
                 String[] splits = info.split("/");
                 String id = splits[1];
@@ -53,6 +57,8 @@ public class IngredientRestApi extends HttpServlet {
                 }
                 res.getWriter().print(objectMapper.writeValueAsString(i));
             }
+        } else {
+            res.sendError(HttpServletResponse.SC_UNAUTHORIZED);
         }
     }
 
@@ -62,6 +68,7 @@ public class IngredientRestApi extends HttpServlet {
 
     /////////////////////////////// POST////////////////////////////////
 
+    @Override
     public void doPost(HttpServletRequest req, HttpServletResponse res)
             throws ServletException, IOException, java.io.IOException {
         res.setContentType(CONTENT_TYPE);
@@ -150,11 +157,7 @@ public class IngredientRestApi extends HttpServlet {
     /////////////////////////////// PATCH ////////////////////////////////
 
     @Override
-    public void service(HttpServletRequest req, HttpServletResponse res) {
-        doPatch(req, res);
-    }
-
-    private void doPatch(HttpServletRequest req, HttpServletResponse res) {
+    public void doPatch(HttpServletRequest req, HttpServletResponse res) {
         if (isPatchAuthorized(req, res)) {
             Ingredient ingredient = null;// TODO finir le patch
             ingredientDAO.edit(ingredient);

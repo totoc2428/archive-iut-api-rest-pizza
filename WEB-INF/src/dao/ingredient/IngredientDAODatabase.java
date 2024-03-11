@@ -88,10 +88,14 @@ public class IngredientDAODatabase {
     public boolean edit(Ingredient ingredient) {
         if (findById(ingredient.getId()) != null) {
             sqlManager.connect();
+
             sqlManager.selectQueryExecutor("UPDATE " + TABLE_NAME + " SET name='" + ingredient.getName() + "', price="
-                    + ingredient.getPrice());
+                    + ingredient.getPrice() + " WHERE i_id=" + ingredient.getId());
+
+            sqlManager.connectionClose();
 
             return true;
+
         }
 
         return false;

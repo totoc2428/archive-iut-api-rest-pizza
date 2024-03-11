@@ -6,9 +6,10 @@ import java.util.ArrayList;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
-import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+
+import org.apache.jasper.tagplugins.jstl.core.If;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
@@ -158,16 +159,38 @@ public class IngredientRestApi extends HttpPatchServelet {
 
     @Override
     public void doPatch(HttpServletRequest req, HttpServletResponse res) {
-        if (isPatchAuthorized(req, res)) {
-            Ingredient ingredient = null;// TODO finir le patch
-            ingredientDAO.edit(ingredient);
+
+        if (patchRequestIsCorrect(req, res)) {
+            if (isPatchAuthorized(req, res)) {
+                String[] infos = req.getPathInfo().split("/");
+
+                int id = Integer.parseInt(infos[1]);
+                String name = req.getParameter("name");
+                System.out.println(req.getParameter("price"));
+                int price = Integer.parseInt(req.getParameter("price"));
+                Ingredient ingredient = new Ingredient(id, name, price);
+                ingredientDAO.edit(ingredient);
+            } else {
+                try {
+                    res.sendError(HttpServletResponse.SC_UNAUTHORIZED);
+                } catch (java.io.IOException e) {
+                    TerminalStyle.showError(e.getMessage());
+                }
+            }
         } else {
             try {
-                res.sendError(HttpServletResponse.SC_UNAUTHORIZED);
+                res.sendError(HttpServletResponse.SC_BAD_REQUEST);
             } catch (java.io.IOException e) {
                 TerminalStyle.showError(e.getMessage());
             }
         }
+    }
+
+    private boolean patchRequestIsCorrect(HttpServletRequest req, HttpServletResponse res) {
+        return true;// (req.getPathInfo() != null && !req.getPathInfo().equals("/")) &&
+                    // (req.getParameter("name") != null)
+        // && (req.getParameter("price") != null);
+
     }
 
     private boolean isPatchAuthorized(HttpServletRequest req, HttpServletResponse res) {

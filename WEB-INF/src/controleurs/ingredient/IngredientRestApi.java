@@ -187,9 +187,8 @@ public class IngredientRestApi extends HttpPatchServelet {
     }
 
     private boolean patchRequestIsCorrect(HttpServletRequest req, HttpServletResponse res) {
-        return true;// (req.getPathInfo() != null && !req.getPathInfo().equals("/")) &&
-                    // (req.getParameter("name") != null)
-        // && (req.getParameter("price") != null);
+        return (req.getPathInfo() != null && !req.getPathInfo().equals("/")) &&
+                (req.getParameter("name") != null) && (req.getParameter("price") != null);
 
     }
 

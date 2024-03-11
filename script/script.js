@@ -35,28 +35,22 @@ function initAuthorizations() {
     
 }
 
-function checkValueOfAutorisation(tokenId) {
+async function checkValueOfAutorisation(tokenId) {
     console.log(tokenId);
-    isAlterAuthorised = checkIsAutorisedToAlter(tokenId).finally(e => {
-        isEditAuthorised = checkIsAutorisedToEdit(tokenId);
-    });
+    isAlterAuthorised = await checkIsAutorisedToAlter(tokenId);
+    isEditAuthorised = await checkIsAutorisedToEdit(tokenId);
     
 }
 
-function checkIsAutorisedToEdit(tokenId) {
-    if (isAlterAuthorised) {
-        return true;
-    } else {
-        const autoUrl = url + "authorization/check/" + tokenId;
-        return fetch(autoUrl).then(response => {
-            return response.json();
-        }
-        ).then(jsonResponse => {
-            console.log("check de edit : "+jsonResponse.level.includes("LEVEL_1"));
-            return (jsonResponse.level.includes("LEVEL_1"));
-        });
-    }
-
+async function checkIsAutorisedToEdit(tokenId) {
+  const autoUrl = url + "authorization/check/" + tokenId;
+  try {
+    const response = await fetch(autoUrl);
+    const jsonResponse = await response.json();
+    return jsonResponse.level.includes("LEVEL_1");
+  } catch (error) {
+    return false;
+  }
 }
 
 async function checkIsAutorisedToAlter(tokenId) {
@@ -64,10 +58,8 @@ async function checkIsAutorisedToAlter(tokenId) {
     try {
         const response = await fetch(autoUrl);
         const jsonResponse = await response.json();
-        console.log(jsonResponse.level);
-        return jsonResponse.level.includes("LEVEL_3") || jsonResponse.level.includes("LEVEL_4");
-    } catch (e) {
-        console.error(e);
+        return jsonResponse.level.includes("LEVEL_3") && jsonResponse.level.includes("LEVEL_4");
+    } catch (error) {
         return false;
     }
 }

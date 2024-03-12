@@ -80,7 +80,9 @@ async function checkIsAutorisedToLevel(tokenId, level) {
 function initIngredients() {
     console.log("init ingredient");
     console.log(token);
-    console.log("edit :" + isEditAuthorised);
+    console.log("get :" + isGetAuthorised);
+    console.log("post :" + isPostAuthorised);
+    console.log("delete :" + isDeletedAuthorised);
     console.log("alter :" + isAlterAuthorised);
 
     const ingredientsSection = document.querySelector('section.ingredients');
@@ -103,7 +105,7 @@ function initIngredients() {
     const ingredientsAddFormSubmit = ingredientsAddForm.querySelector('button');
 
     //listening button of the form to do a post
-    if (isEditAuthorised) {
+    if (isAlterAuthorised) {
         ingredientsAdd.style.display = 'flex';
         ingredientsAddFormSubmit.addEventListener('click', event => {
             event.preventDefault();

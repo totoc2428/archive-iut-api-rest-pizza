@@ -1,3 +1,7 @@
+# Client Web :
+
+    http://localhost:8080/sae401-pizza/
+
 # Ingredients :
 
 ## DoGet :
@@ -23,6 +27,13 @@
 ## DOPatch :
 
     Vous aurez besoin du tokens level 4 : d1049e08363631e11367c606488b40df
-    - http PATCH "http://localhost:8080/sae401-pizza/ingredients/4?key=d1049e08363631e11367c606488b40df&name=lardons&price=30"
+    - curl PATCH "http://localhost:8080/sae401-pizza/ingredients/4?key=d1049e08363631e11367c606488b40df&name=lardons&price=30"
 
 # Pizza :
+
+## DoGet :
+
+    Vous n'aurez pas besoin de token pour cette partie.
+
+    - curl http://localhost:8080/sae401-pizza/pizzas/
+    - curl http://localhost:8080/sae401-pizza/pizzas/3

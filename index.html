@@ -43,12 +43,22 @@
                 </form>
             </div>
         </section>
-        <section class="pizza">
+        <section class="pizzas">
             <h1>Pizza :</h1>
             <div class="data">
                 <h2>Données :</h2>
                 <button class="reload">🔁 Rafraichir</button>
-
+                <table>
+                    <thead>
+                        <tr>
+                            <td>ID</td>
+                            <td>Nom</td>
+                            <td>Prix</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
             </div>
             <div class="add">
                 <form>
@@ -56,7 +66,7 @@
                     <input type="text" placeholder="nom" name="p_name" required>
                     <input type="text" placeholder="type de pate" name="pate" required>
                     <input type="number" placeholder="prix en euros" name="basePrice" required>
-                    <div class="ingredientsList"></div>
+                    <input type="text" placeholder="id des ingredients séparé par un espace" name="ingredients" required>
                     <button>Ajouter</button>
                 </form>
             </div>

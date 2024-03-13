@@ -4,12 +4,12 @@ package dto.ingredient;
  * Ingredient
  */
 public class Ingredient {
-    private int id;
+    private int i_id;
     private String name;
     private int price;
 
-    public Ingredient(int id, String name, int price) {
-        this.id = id;
+    public Ingredient(int i_id, String name, int price) {
+        this.i_id = i_id;
         this.name = name;
         this.price = price;
     }
@@ -19,7 +19,7 @@ public class Ingredient {
     }
 
     public int getId() {
-        return id;
+        return i_id;
     }
 
     public String getName() {
@@ -30,8 +30,8 @@ public class Ingredient {
         return price;
     }
 
-    public void setId(int id) {
-        this.id = id;
+    public void setId(int i_id) {
+        this.i_id = i_id;
     }
 
     public void setName(String name) {

@@ -3,6 +3,7 @@ package controleurs.pizza;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.util.ArrayList;
 import java.util.List;
 
 import javax.servlet.ServletException;
@@ -86,7 +87,11 @@ public class PizzaRestApi extends HttpServlet {
                         readLine += inputLine;
                     }
 
-                    Pizza p = mapper.readValue(readLine, Pizza.class);
+                    String ingredientsString = getIngredientSubstring(readLine);
+                    String pizzaString = readLine.replace(",\"ingredients\":[" + ingredientsString + "]", "");
+
+
+                    Pizza p = mapper.readValue(pizzaString, Pizza.class);
                     if (p != null) {
                         if (pizzaDao.add(p)) {
                             res.getWriter().print(mapper.writeValueAsString(p));
@@ -94,6 +99,8 @@ public class PizzaRestApi extends HttpServlet {
                             res.sendError(HttpServletResponse.SC_CONFLICT);
                         }
 
+                    } else {
+                        
                     }
 
                 }
@@ -103,4 +110,18 @@ public class PizzaRestApi extends HttpServlet {
             TerminalStyle.showError(e.getMessage());
         }
     }
+
+    public String getIngredientSubstring(String jsonString){
+        String res = "";
+        int start = jsonString.indexOf('[');
+        int end = jsonString.indexOf(']');
+        res = jsonString.substring(start, end);
+        return res;
+    }
+
+    public String[] getIngredientList(String jsonString){
+        String[] res = jsonString.split("{*}");
+        return res;
+    }
+
 }

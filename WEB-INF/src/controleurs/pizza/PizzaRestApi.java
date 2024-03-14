@@ -3,10 +3,8 @@ package controleurs.pizza;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -17,16 +15,13 @@ import javax.servlet.http.HttpServletResponse;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import dao.SQL.terminal.TerminalStyle;
-import dao.ingredient.IngredientDAODatabase;
-import dao.pizza.PizzaDAODatabase;
+import dao.pizza.PizzaDAO;
 import dao.util.TokenDAO;
-import dto.ingredient.Ingredient;
 import dto.pizza.Pizza;
 import dto.util.RESAPIToken;
 
 @WebServlet("/pizzas/*")
 public class PizzaRestApi extends HttpServlet {
-    PizzaDAODatabase pizzaDao = new PizzaDAODatabase();
 
     public void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
         try {
@@ -36,32 +31,32 @@ public class PizzaRestApi extends HttpServlet {
             String info = req.getPathInfo();
 
             if (info == null || info.equals("/")) {
-                List<Pizza> pizzas = pizzaDao.findAll();
+                List<Pizza> pizzas = PizzaDAO.findAll();
                 String jsonString = mapper.writeValueAsString(pizzas);
                 res.getWriter().println(jsonString);
             } else {
                 String[] splits = info.split("/");
-                if (splits.length ==  2 ) {
+                if (splits.length == 2) {
                     String id = splits[1];
                     Pizza p = null;
 
-                    p = pizzaDao.findById(Integer.parseInt(id));
+                    p = PizzaDAO.findById(Integer.parseInt(id));
                     String jsonString = mapper.writeValueAsString(p);
                     res.getWriter().println(jsonString);
 
                     if (p == null) {
                         res.sendError(HttpServletResponse.SC_NOT_FOUND);
                     }
-                } else if(splits.length == 3 && splits[2].equals("prixfinal")){
+                } else if (splits.length == 3 && splits[2].equals("prixfinal")) {
                     String id = splits[1];
                     Pizza p = null;
 
-                    p = pizzaDao.findById(Integer.parseInt(id));
+                    p = PizzaDAO.findById(Integer.parseInt(id));
                     String jsonString = mapper.writeValueAsString(p.getFullPrice());
                     res.getWriter().println(jsonString);
                 } else {
                     res.sendError(HttpServletResponse.SC_BAD_REQUEST);
-                    
+
                 }
 
             }
@@ -79,11 +74,11 @@ public class PizzaRestApi extends HttpServlet {
             isValid = resapiToken.getlevel().isPostAuthorized();
         }
 
-        return true;
+        return isValid;
     }
 
     public void doPost(HttpServletRequest req, HttpServletResponse res) {
-        try {String info = req.getPathInfo();
+        try {
             res.setContentType("application/json;charset=UTF-8");
             if (isPostAuthorised(req, res)) {
                 System.out.println(req);
@@ -102,13 +97,15 @@ public class PizzaRestApi extends HttpServlet {
 
                     TerminalStyle.showWarning(inputLine);
 
-                    //String ingredientsString = getIngredientSubstring(readLine);
-                    //String pizzaString = readLine.replace(",\"ingredients\":[" + ingredientsString + "]", "");
+                    // String ingredientsString = getIngredientSubstring(readLine);
+                    // String pizzaString = readLine.replace(",\"ingredients\":[" +
+                    // ingredientsString + "]", "");
+                    @SuppressWarnings("unchecked")
                     HashMap<String, String> p = mapper.readValue(readLine, HashMap.class);
                     System.out.println(p.toString());
                     if (p != null) {
                         System.out.println(("non null"));
-                        if (pizzaDao.add(p)) {
+                        if (PizzaDAO.add(p)) {
                             res.getWriter().print(mapper.writeValueAsString(p));
                         } else {
                             res.sendError(HttpServletResponse.SC_CONFLICT);
@@ -116,8 +113,8 @@ public class PizzaRestApi extends HttpServlet {
                     }
 
                 } else {
-                    String[] splits = infos.split("/");
-                    //add post ingrédient dans une pizza
+                    // String[] splits = infos.split("/");
+                    // TODO add post ingrédient dans une pizza
                 }
 
             }
@@ -126,38 +123,28 @@ public class PizzaRestApi extends HttpServlet {
         }
     }
 
-    public void doDelete(HttpServletRequest req, HttpServletResponse res){
+    public void doDelete(HttpServletRequest req, HttpServletResponse res) {
         res.setContentType("application/json;charset=UTF-8");
         String info = req.getPathInfo();
         String[] splits = info.split("/");
-        if (true) { //ajout du isDeleteAuthorized
-            if(splits.length == 2){
-                String id = info.split("/")[1];
-                pizzaDao.removePizzaById(Integer.parseInt(id));
-            } else if(splits.length == 3){
-                int pid = Integer.parseInt(splits[1]);
-                int iid = Integer.parseInt(splits[2]);
-                pizzaDao.removeIngredientFromPizza(pid, iid);
-            } else {
-                try{
-                    res.sendError(HttpServletResponse.SC_NOT_ACCEPTABLE);
-                } catch (IOException e){
-                    TerminalStyle.showError(e.getMessage());
-                }
-            }
-            
+        if (splits.length == 2) {
+            String id = info.split("/")[1];
+            PizzaDAO.removePizzaById(Integer.parseInt(id));
+        } else if (splits.length == 3) {
+            int pid = Integer.parseInt(splits[1]);
+            int iid = Integer.parseInt(splits[2]);
+            PizzaDAO.removeIngredientFromPizza(pid, iid);
         } else {
             try {
-                res.sendError(HttpServletResponse.SC_UNAUTHORIZED);
-            } catch (java.io.IOException e) {
+                res.sendError(HttpServletResponse.SC_NOT_ACCEPTABLE);
+            } catch (IOException e) {
                 TerminalStyle.showError(e.getMessage());
             }
         }
-    
+
     }
 
-
-    public static String getIngredientSubstring(String jsonString){
+    public static String getIngredientSubstring(String jsonString) {
         String res = "";
         int start = jsonString.indexOf('[');
         int end = jsonString.indexOf(']');
@@ -165,7 +152,7 @@ public class PizzaRestApi extends HttpServlet {
         return res;
     }
 
-    public static String[] getMap(String jsonString){
+    public static String[] getMap(String jsonString) {
         String[] res = jsonString.split(",");
         return res;
     }
@@ -178,7 +165,6 @@ public class PizzaRestApi extends HttpServlet {
         }
     }
 
-
-    //a faire post, patch, post ingredient dans une pizza
+    // a faire post, patch, post ingredient dans une pizza
 
 }

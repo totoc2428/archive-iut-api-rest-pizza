@@ -10,7 +10,8 @@ import dto.util.RESAPIToken;
 import dto.util.RESAPITokenLevel;
 
 public class TokenDAO {
-    private final static String TableName = "tokens";
+    private final static String TABLE_NAME = "tokens";
+    private final static String[] TABLE_COLUMMS = new String[] { "id", "acessLevel" };
     private SQLManager sqlManager;
 
     public TokenDAO() {
@@ -20,16 +21,16 @@ public class TokenDAO {
     public RESAPIToken findById(String id) {
         sqlManager.connect();
         RESAPIToken resapiToken = null;
-        ResultSet rs = sqlManager.selectInTableWhere(TableName, "*", " id ='" + id + "'");
+        ResultSet rs = sqlManager.selectInTableWhere(TABLE_NAME, "*", TABLE_COLUMMS[0] + "='" + id + "'");
         try {
             while (rs.next()) {
                 resapiToken = new RESAPIToken(RESAPITokenLevel.valueOf(rs.getString(2)), rs.getString(1));
             }
         } catch (SQLException e) {
             TerminalStyle.showError(e.getMessage());
+        } finally {
+            sqlManager.closeConnection();
         }
-
-        sqlManager.connectionClose();
 
         return resapiToken;
     }
@@ -38,7 +39,7 @@ public class TokenDAO {
         sqlManager.connect();
         ArrayList<RESAPIToken> tokens = new ArrayList<RESAPIToken>();
 
-        ResultSet rs = sqlManager.selectInTable(TableName, "*");
+        ResultSet rs = sqlManager.selectInTable(TABLE_NAME, "*");
 
         try {
             while (rs.next()) {
@@ -46,18 +47,19 @@ public class TokenDAO {
             }
         } catch (SQLException e) {
             TerminalStyle.showError(e.getMessage());
+        } finally {
+            sqlManager.closeConnection();
         }
-
-        sqlManager.connectionClose();
 
         return tokens;
     }
 
     public boolean add(RESAPIToken resapiToken) {
         sqlManager.connect();
-        boolean added = sqlManager.insertInTable(TableName, new String[] { "id", "acessLevel" },
+        boolean added = sqlManager.insertInTable(
+                TABLE_NAME, TABLE_COLUMMS,
                 new String[] { resapiToken.getId(), resapiToken.getlevel().name() });
-        sqlManager.connectionClose();
+        sqlManager.closeConnection();
         return added;
     }
 

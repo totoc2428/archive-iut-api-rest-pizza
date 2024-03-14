@@ -1,4 +1,21 @@
+# ***SAE Pizzeria***
+## *Leo Djakam Tientcheu / Charles Coude*
+
+# Les Tables
+Nos tables se découpent de la manière suivante
+
+### Ingredients
+Composée des champs **i_id** ***int*** (clé primaire), **name** ***text*** et **price** ***int*** . Cette table représente les différents ingrédients disponibles.
+
+### Pizzas
+Composée des champs **p_id** ***int*** (clé primaire), **p_name** ***text*** , **pate** ***text*** ainsi que **baseprice** ***int***;
+
+### Compositions
+Composée des champs 
+
+
 # Client Web :
+L'accès au client Web de la pizzeria se fait à cette adresse:
 
     http://localhost:8080/sae401-pizza/
 
@@ -16,7 +33,7 @@
 
     Vous aurez besoin du tokens level 1 : f2962d355fb8d610bdd224b7ae5d490a
 
-    - curl POST http://localhost:8080/sae401-pizza/ingredients/?key=f2962d355fb8d610bdd224b7ae5d490a id=3 name="chorizo"
+    - curl -H 'Content-Type: application/json' -d '{"p_id":<id de la nouvelle pizza entre guillemets>,"name":"<nom de la pizza>", "pate":"<type de pate>","price":<prix entre guillemets>,"ingredients":"[<différents id d'ingrédients déjà existants séparé par des virgules>]" }' -X POST http://localhost:8080/sae401-pizza/ingredients/?key=f2962d355fb8d610bdd224b7ae5d490a id=3 name="chorizo"
 
 ## DoDelete :
 

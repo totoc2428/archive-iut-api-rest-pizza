@@ -49,7 +49,7 @@ public class Pizza {
         this.pate = pate;
     }
 
-    public int getPrice() {
+    public int getBasePrice() {
         return price;
     }
 
@@ -63,6 +63,14 @@ public class Pizza {
 
     public void setIngredients(ArrayList<Ingredient> ingredients) {
         this.ingredients = ingredients;
+    }
+
+    public int getFullPrice(){
+        int price = this.price;
+        for(Ingredient i : ingredients){
+            price += i.getPrice();
+        }
+        return price;
     }
 
 }

@@ -64,7 +64,7 @@ public class PizzaDAODatabase {
 
     public boolean add(Pizza pizza){
         sqlManager.connect();
-        if(!sqlManager.insertInTable("pizzas", new String[]{"p_id", "p_name", "pate", "basePrice"}, new String[]{(pizza.getP_id() + ""), (pizza.getName()), (pizza.getPate()), (pizza.getPrice() + "")})){
+        if(!sqlManager.insertInTable("pizzas", new String[]{"p_id", "p_name", "pate", "basePrice"}, new String[]{(pizza.getP_id() + ""), (pizza.getName()), (pizza.getPate()), (pizza.getBasePrice() + "")})){
             sqlManager.connectionClose();
             return false;
         }
@@ -81,4 +81,21 @@ public class PizzaDAODatabase {
         sqlManager.connectionClose();
         return true;
     }
+
+    public void removePizzaById(int id){
+        sqlManager.connect();
+        sqlManager.deleteInTableWhere("compositions",
+                "p_id = " + id);
+        sqlManager.deleteInTableWhere("pizzas",
+                "p_id = " + id);
+        sqlManager.connectionClose();
+    }
+
+    public void removeIngredientFromPizza(int pid, int iid){
+        sqlManager.connect();
+        sqlManager.deleteInTableWhere("compositions", "p_id = " + pid + " AND i_id = " + iid);
+        sqlManager.connectionClose();
+    }
+
+
 }

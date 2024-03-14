@@ -31,6 +31,7 @@ function initAuthorizations() {
         checkValueOfAutorisation(token);
 
         initIngredients();
+        initPizzas();
     });
 
     //add event init
@@ -41,6 +42,7 @@ function initAuthorizations() {
         checkValueOfAutorisation(token);
 
         initIngredients();
+        initPizzas();
     });
 
 
@@ -112,6 +114,7 @@ function initIngredients() {
     const ingredientDataTab = ingredientsData.querySelector('table');
     //do init request
     ingredientsTabRequest(ingredientDataTab);
+    
     // when we reload data
     ingredientsDataReload.addEventListener('click', event => {
         event.preventDefault();
@@ -243,8 +246,10 @@ function initPizzas(){
     const pizzasData = pizzasSection.querySelector('div.data');
     const pizzasDataReload = pizzasData.querySelector('button.reload');
     const pizzasDataTab = pizzasData.querySelector('table');
+    
     //do init request
     pizzasTabRequest(pizzasDataTab);
+    
     // when we reload data
     pizzasDataReload.addEventListener('click', event => {
         event.preventDefault();
@@ -255,6 +260,16 @@ function initPizzas(){
     const pizzasAdd = pizzasSection.querySelector('div.add');
     const pizzasAddForm = pizzasAdd.querySelector('form');
     const pizzasAddFormSubmit = pizzasAddForm.querySelector('button');
+
+    if (isPostAuthorised) {
+        pizzasAdd.style.display = 'flex';
+        pizzasAddFormSubmit.addEventListener('click', event => {
+            event.preventDefault();
+            addIngredientsInTable(pizzasAddForm);
+        });
+    } else {
+        pizzasAdd.style.display = 'none';
+    }
 }
 
 //getAll the pizza :
@@ -296,7 +311,7 @@ function renderPizzasTab(pizzaTab, pizzaHtmlTab) {
         });
 
         html += "<td>" + ingredients + "</td>";
-        html += "<td>" + pizzaTab[i].price + "</td>";
+        html += "<td>" + pizzaTab[i].fullPrice + "</td>";
         if (isDeletedAuthorised) {
             html += "<td><button class='ingredient del' value='" + i + "'>❌ Supprimer</button></td>";
         }
@@ -334,7 +349,8 @@ function addPizzasInTable(pizzasAddForm) {
         name: addName.value,
         pate: addPate.value,
         ingredients:ingredients,
-        price: addPrice.value
+        fullPrice: addPrice.value,
+        basePrice: 0
     }
 
     xhr.send(JSON.stringify(pizza));

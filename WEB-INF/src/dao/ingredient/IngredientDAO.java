@@ -14,6 +14,7 @@ public class IngredientDAO extends DAO {
 
     public static Ingredient findById(int i_id) {
         sqlManager.connect();
+
         Ingredient ingredient = null;
 
         ResultSet rs = sqlManager.selectInTableWhere(TABLE_NAME, "*", TABLE_COLUMMS[0] + "=" + i_id);
@@ -58,9 +59,11 @@ public class IngredientDAO extends DAO {
 
     public static ArrayList<Ingredient> findAll() {
         sqlManager.connect();
+
         ArrayList<Ingredient> ingredients = new ArrayList<Ingredient>();
 
         ResultSet rs = sqlManager.selectInTable(TABLE_NAME, "*");
+
         try {
             while (rs.next()) {
                 ingredients.add(new Ingredient(rs.getInt(1), rs.getString(2), rs.getInt(3)));

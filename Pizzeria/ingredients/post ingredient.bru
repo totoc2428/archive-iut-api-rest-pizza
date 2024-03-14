@@ -1,0 +1,19 @@
+meta {
+  name: post ingredient
+  type: http
+  seq: 4
+}
+
+post {
+  url: http://localhost:8080/sae401-pizza/ingredients
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {"name":"bruno special","price":21,"id":99}
+}

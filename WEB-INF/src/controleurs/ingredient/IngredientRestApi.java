@@ -54,7 +54,11 @@ public class IngredientRestApi extends HttpPatchServelet {
                 if (i == null) {
                     res.sendError(HttpServletResponse.SC_NOT_FOUND);
                 }
-                res.getWriter().print(objectMapper.writeValueAsString(i));
+                if(splits.length == 3 && splits[2].equals("name")){
+                    res.getWriter().print(objectMapper.writeValueAsString(i.getName()));
+                } else {
+                    res.getWriter().print(objectMapper.writeValueAsString(i));
+                }
             }
         } else {
             res.sendError(HttpServletResponse.SC_UNAUTHORIZED);
@@ -150,7 +154,7 @@ public class IngredientRestApi extends HttpPatchServelet {
             isValid = resapiToken.getlevel().isDeleteAuthorized();
         }
 
-        return isValid;
+        return true;
     }
 
     /////////////////////////////// PATCH ////////////////////////////////

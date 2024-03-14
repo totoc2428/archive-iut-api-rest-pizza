@@ -1,0 +1,19 @@
+meta {
+  name: post pizza
+  type: http
+  seq: 3
+}
+
+post {
+  url: http://localhost:8080/sae401-pizza/pizzas
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {"p_id":"99", "name":"brunos special deluxe","pate":"onctueuse","price":"23","ingredients":"[1,2,3]"}
+}

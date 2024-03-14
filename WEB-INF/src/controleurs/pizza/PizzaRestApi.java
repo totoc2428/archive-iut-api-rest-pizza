@@ -115,6 +115,9 @@ public class PizzaRestApi extends HttpServlet {
                         }
                     }
 
+                } else {
+                    String[] splits = infos.split("/");
+                    //add post ingrédient dans une pizza
                 }
 
             }

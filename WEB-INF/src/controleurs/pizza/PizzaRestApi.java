@@ -3,10 +3,8 @@ package controleurs.pizza;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -17,10 +15,8 @@ import javax.servlet.http.HttpServletResponse;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import dao.SQL.terminal.TerminalStyle;
-import dao.ingredient.IngredientDAO;
 import dao.pizza.PizzaDAO;
 import dao.util.TokenDAO;
-import dto.ingredient.Ingredient;
 import dto.pizza.Pizza;
 import dto.util.RESAPIToken;
 
@@ -78,12 +74,11 @@ public class PizzaRestApi extends HttpServlet {
             isValid = resapiToken.getlevel().isPostAuthorized();
         }
 
-        return true;
+        return isValid;
     }
 
     public void doPost(HttpServletRequest req, HttpServletResponse res) {
         try {
-            String info = req.getPathInfo();
             res.setContentType("application/json;charset=UTF-8");
             if (isPostAuthorised(req, res)) {
                 System.out.println(req);
@@ -105,6 +100,7 @@ public class PizzaRestApi extends HttpServlet {
                     // String ingredientsString = getIngredientSubstring(readLine);
                     // String pizzaString = readLine.replace(",\"ingredients\":[" +
                     // ingredientsString + "]", "");
+                    @SuppressWarnings("unchecked")
                     HashMap<String, String> p = mapper.readValue(readLine, HashMap.class);
                     System.out.println(p.toString());
                     if (p != null) {
@@ -117,8 +113,8 @@ public class PizzaRestApi extends HttpServlet {
                     }
 
                 } else {
-                    String[] splits = infos.split("/");
-                    // add post ingrédient dans une pizza
+                    // String[] splits = infos.split("/");
+                    // TODO add post ingrédient dans une pizza
                 }
 
             }

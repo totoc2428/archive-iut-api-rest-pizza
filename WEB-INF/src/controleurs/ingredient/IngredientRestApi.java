@@ -13,7 +13,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 import controleurs.HttpPatchServelet;
 import dao.SQL.terminal.TerminalStyle;
-import dao.ingredient.IngredientDAODatabase;
+import dao.ingredient.IngredientDAO;
 import dao.util.TokenDAO;
 import dto.ingredient.Ingredient;
 import dto.util.RESAPIToken;
@@ -22,7 +22,6 @@ import io.jsonwebtoken.io.IOException;
 @WebServlet("/ingredients/*")
 public class IngredientRestApi extends HttpPatchServelet {
     private final static String CONTENT_TYPE = "application/json;charset=UTF-8";
-    IngredientDAODatabase ingredientDAO = new IngredientDAODatabase();
 
     /////////////////////////////// GET ////////////////////////////////
     @Override
@@ -35,7 +34,7 @@ public class IngredientRestApi extends HttpPatchServelet {
             String info = req.getPathInfo();
 
             if (info == null || info.equals("/")) {
-                ArrayList<Ingredient> l = ingredientDAO.findAll();
+                ArrayList<Ingredient> l = IngredientDAO.findAll();
                 String jsonstring = objectMapper.writeValueAsString(l);
                 res.getWriter().print(jsonstring);
 
@@ -45,16 +44,16 @@ public class IngredientRestApi extends HttpPatchServelet {
                 Ingredient i = null;
                 try {
 
-                    i = ingredientDAO.findById(Integer.parseInt(id));
+                    i = IngredientDAO.findById(Integer.parseInt(id));
                 } catch (Exception e) {
                     TerminalStyle.showError(e.getMessage());
-                    i = ingredientDAO.findById(Integer.parseInt(id));
+                    i = IngredientDAO.findById(Integer.parseInt(id));
                 }
 
                 if (i == null) {
                     res.sendError(HttpServletResponse.SC_NOT_FOUND);
                 }
-                if(splits.length == 3 && splits[2].equals("name")){
+                if (splits.length == 3 && splits[2].equals("name")) {
                     res.getWriter().print(objectMapper.writeValueAsString(i.getName()));
                 } else {
                     res.getWriter().print(objectMapper.writeValueAsString(i));
@@ -112,7 +111,7 @@ public class IngredientRestApi extends HttpPatchServelet {
                 }
                 Ingredient ingredient = objectMapper.readValue(readLine, Ingredient.class);
                 if (ingredient != null) {
-                    if (ingredientDAO.add(ingredient)) {
+                    if (IngredientDAO.add(ingredient)) {
                         res.getWriter().print(objectMapper.writeValueAsString(ingredient));
                     } else {
                         res.sendError(HttpServletResponse.SC_CONFLICT);
@@ -134,7 +133,7 @@ public class IngredientRestApi extends HttpPatchServelet {
         if (isDeleteAuthorized(req, res)) {
             String info = req.getPathInfo();
             String id = info.split("/")[1];
-            ingredientDAO.removeIngredientById(Integer.parseInt(id));
+            IngredientDAO.removeIngredientById(Integer.parseInt(id));
         } else {
             try {
                 res.sendError(HttpServletResponse.SC_UNAUTHORIZED);
@@ -171,7 +170,7 @@ public class IngredientRestApi extends HttpPatchServelet {
                 System.out.println(req.getParameter("price"));
                 int price = Integer.parseInt(req.getParameter("price"));
                 Ingredient ingredient = new Ingredient(id, name, price);
-                ingredientDAO.edit(ingredient);
+                IngredientDAO.edit(ingredient);
             } else {
                 try {
                     res.sendError(HttpServletResponse.SC_UNAUTHORIZED);

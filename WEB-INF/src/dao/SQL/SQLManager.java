@@ -90,6 +90,20 @@ public class SQLManager {
     }
 
     public void connect() {
+        if (con == null) {
+            initConnection();
+        } else {
+            try {
+                if (con.isClosed()) {
+                    initConnection();
+                }
+            } catch (SQLException e) {
+                TerminalStyle.showError(e.getMessage());
+            }
+        }
+    }
+
+    private void initConnection() {
         con = setup(urlMachine, urlBase, userName, pwd);
     }
 
@@ -99,13 +113,21 @@ public class SQLManager {
         }
     }
 
-    public void connectionClose() {
-        try {
-            con.close();
-            TerminalStyle.showDone("Connection close.");
-            TerminalStyle.showWarning("Warning ! Connection is now closed ! ");
-        } catch (SQLException e) {
-            TerminalStyle.showError(e.getMessage());
+    public void closeConnection() {
+        if (con != null) {
+            try {
+                if (!con.isClosed()) {
+                    try {
+                        con.close();
+                        TerminalStyle.showDone("Connection close.");
+                        TerminalStyle.showWarning("Warning ! Connection is now closed ! ");
+                    } catch (SQLException e) {
+                        TerminalStyle.showError(e.getMessage());
+                    }
+                }
+            } catch (SQLException e) {
+                TerminalStyle.showError(e.getMessage());
+            }
         }
     }
 

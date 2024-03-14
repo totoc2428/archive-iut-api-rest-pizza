@@ -37,8 +37,9 @@ public abstract class CommandeDAO extends DAO {
                 int client = rs.getInt(3);
                 String state = rs.getString(4);
 
-                commandes.add(buildCommeande(c_id, date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate(),
-                        client, state));
+                commandes.add(
+                        buildCommande(c_id, date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate(),
+                                client, state));
             }
         } catch (SQLException e) {
             TerminalStyle.showError(e.getMessage());
@@ -49,13 +50,32 @@ public abstract class CommandeDAO extends DAO {
         return commandes;
     }
 
-    public Commande findCommandWithId(int id) {
+    public Commande findCommandWithId(int c_id) {
         Commande commande = null;
+
+        sqlManager.connect();
+
+        ResultSet rs = sqlManager.selectInTableWhere(TABLE_NAME, "*", TABLE_COLUMMS[0] + "=" + c_id);
+
+        try {
+            while (rs.next()) {
+                Date date = rs.getDate(2);
+                int client = rs.getInt(3);
+                String state = rs.getString(4);
+
+                commande = buildCommande(c_id, date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate(), client,
+                        state);
+            }
+        } catch (SQLException e) {
+            TerminalStyle.showError(e.getMessage());
+        } finally {
+            sqlManager.closeConnection();
+        }
 
         return commande;
     }
 
-    private static Commande buildCommeande(int c_id, LocalDate date, int client, String state) {
+    private static Commande buildCommande(int c_id, LocalDate date, int client, String state) {
 
         User user = UserDAO.findUserById(client);
         CommandeState commandeState = CommandeState.valueOf(state);

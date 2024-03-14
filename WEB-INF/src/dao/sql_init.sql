@@ -42,6 +42,7 @@ CREATE TABLE commandes(
     c_id int primary key,
     date date,
     client int,
+    state VARCHAR(15),
     CONSTRAINT fk_client FOREIGN KEY (client) REFERENCES users(u_id) ON DELETE CASCADE 
 );
 
@@ -107,10 +108,10 @@ INSERT INTO users VALUES('1','charles','charles.coude.etu@univ-lille.fr','1234')
 INSERT INTO users VALUES('2','léo','leo.Djk.etu@univ-lille.fr','1234');
 
 --Les commandes
-INSERT INTO commandes VALUES('1','2024-03-14','2');
-INSERT INTO commandes VALUES('2','2024-03-12','1');
-INSERT INTO commandes VALUES('3','2024-03-10','2');
-INSERT INTO commandes VALUES('4','2024-03-9','1');
+INSERT INTO commandes VALUES('1','2024-03-14','2','DONE');
+INSERT INTO commandes VALUES('2','2024-03-12','1','DONE');
+INSERT INTO commandes VALUES('3','2024-03-10','2','DO');
+INSERT INTO commandes VALUES('4','2024-03-9','1','WAITING');
 
 --Les inserts :
 INSERT INTO commandes_compostions VALUES('1','5');
@@ -123,8 +124,3 @@ INSERT INTO commandes_compostions VALUES('3','4');
 
 INSERT INTO commandes_compostions VALUES('4','4');
 INSERT INTO commandes_compostions VALUES('4','3');
-
-
-
-
-

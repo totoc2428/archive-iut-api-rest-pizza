@@ -2,10 +2,9 @@ package dao.commandes;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.time.LocalDate;
-import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 
 import dao.DAO;
 import dao.SQL.terminal.TerminalStyle;
@@ -38,7 +37,7 @@ public abstract class CommandeDAO extends DAO {
                 String state = rs.getString(4);
 
                 commandes.add(
-                        buildCommande(c_id, date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate(),
+                        buildCommande(c_id, date,
                                 client, state));
             }
         } catch (SQLException e) {
@@ -50,7 +49,7 @@ public abstract class CommandeDAO extends DAO {
         return commandes;
     }
 
-    public Commande findCommandWithId(int c_id) {
+    public static Commande findById(int c_id) {
         Commande commande = null;
 
         sqlManager.connect();
@@ -63,7 +62,7 @@ public abstract class CommandeDAO extends DAO {
                 int client = rs.getInt(3);
                 String state = rs.getString(4);
 
-                commande = buildCommande(c_id, date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate(), client,
+                commande = buildCommande(c_id, date, client,
                         state);
             }
         } catch (SQLException e) {
@@ -75,12 +74,12 @@ public abstract class CommandeDAO extends DAO {
         return commande;
     }
 
-    private static Commande buildCommande(int c_id, LocalDate date, int client, String state) {
+    private static Commande buildCommande(int c_id, Date date, int client, String state) {
 
         User user = UserDAO.findUserById(client);
         CommandeState commandeState = CommandeState.valueOf(state);
 
-        ArrayList<Pizza> pizzas = new ArrayList<Pizza>();
+        HashMap<Pizza, Integer> pizzas = new HashMap<Pizza, Integer>();
 
         sqlManager.connect();
 
@@ -89,7 +88,14 @@ public abstract class CommandeDAO extends DAO {
         try {
             while (rs.next()) {
                 int p_id = rs.getInt(1);
-                pizzas.add(PizzaDAO.findById(p_id));
+                Pizza pizza = PizzaDAO.findById(p_id);
+
+                if (pizzas.keySet().contains(pizza)) {
+                    pizzas.put(pizza, pizzas.get(pizza) + 1);
+                } else {
+
+                    pizzas.put(pizza, 0);
+                }
             }
         } catch (SQLException e) {
             TerminalStyle.showError(e.getMessage());

@@ -1,19 +1,19 @@
 package dto.commandes;
 
-import java.time.LocalDate;
-import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
 
 import dto.pizza.Pizza;
 import dto.utilisateur.User;
 
 public class Commande {
     private int id;
-    private LocalDate date;
+    private Date date;
     private CommandeState state;
     private User user;
-    private ArrayList<Pizza> pizzas;
+    private HashMap<Pizza, Integer> pizzas;
 
-    public Commande(int id, LocalDate date, CommandeState state, User user, ArrayList<Pizza> pizzas) {
+    public Commande(int id, Date date, CommandeState state, User user, HashMap<Pizza, Integer> pizzas) {
         this.id = id;
         this.date = date;
         this.state = state;
@@ -25,11 +25,11 @@ public class Commande {
         return id;
     }
 
-    public LocalDate getDate() {
+    public Date getDate() {
         return date;
     }
 
-    public ArrayList<Pizza> getPizzas() {
+    public HashMap<Pizza, Integer> getPizzas() {
         return pizzas;
     }
 
@@ -39,7 +39,7 @@ public class Commande {
 
     public int getPrice() {
         int price = 0;
-        for (Pizza pizza : pizzas) {
+        for (Pizza pizza : pizzas.keySet()) {
             price += pizza.getFullPrice();
         }
 

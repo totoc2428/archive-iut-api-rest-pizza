@@ -31,4 +31,10 @@ public class User {
     public boolean checPasword(String check) {
         return password.equals(check);
     }
+
+    @Override
+    public String toString() {
+        return "User [u_id=" + u_id + ", name=" + name + ", email=" + email + "]";
+    }
+
 }

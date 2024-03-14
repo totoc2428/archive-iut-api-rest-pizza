@@ -77,4 +77,51 @@ public class AuthorizationCheckRestAPI extends HttpServlet {
 
         }
     }
+
+    /////////////////////////////// GET ////////////////////////////////
+    public static boolean isGetAuthorised(HttpServletRequest req, HttpServletResponse res) {
+        return true;
+    }
+
+    /////////////////////////////// POST////////////////////////////////
+    public static boolean isPostAuthorised(HttpServletRequest req, HttpServletResponse res) {
+        boolean isValid = false;
+        String tokenId = req.getParameter("key");
+        TokenDAO tokenDAO = new TokenDAO();
+        RESAPIToken resapiToken = tokenDAO.findById(tokenId);
+        if (resapiToken != null) {
+            isValid = resapiToken.getlevel().isPostAuthorized();
+        }
+
+        return isValid;
+    }
+    /////////////////////////////// DELETE ////////////////////////////////
+
+    public static boolean isDeleteAuthorized(HttpServletRequest req, HttpServletResponse res) {
+        boolean isValid = false;
+        String tokenId = req.getParameter("key");
+        TokenDAO tokenDAO = new TokenDAO();
+        RESAPIToken resapiToken = tokenDAO.findById(tokenId);
+        System.out.println(resapiToken);
+        if (resapiToken != null) {
+            isValid = resapiToken.getlevel().isDeleteAuthorized();
+        }
+
+        return isValid;
+    }
+
+    /////////////////////////////// PATCH ////////////////////////////////
+    public static boolean isPatchAuthorized(HttpServletRequest req, HttpServletResponse res) {
+        boolean isValid = false;
+        String tokenId = req.getParameter("key");
+        TokenDAO tokenDAO = new TokenDAO();
+        RESAPIToken resapiToken = tokenDAO.findById(tokenId);
+        System.out.println(resapiToken);
+        if (resapiToken != null) {
+            isValid = resapiToken.getlevel().isPatchAuthorized();
+        }
+
+        return isValid;
+    }
+
 }

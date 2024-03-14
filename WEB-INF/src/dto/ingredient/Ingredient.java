@@ -41,4 +41,10 @@ public class Ingredient {
     public void setPrice(int price) {
         this.price = price;
     }
+
+    @Override
+    public String toString() {
+        return "Ingredient [i_id=" + i_id + ", name=" + name + ", price=" + price + "]";
+    }
+
 }

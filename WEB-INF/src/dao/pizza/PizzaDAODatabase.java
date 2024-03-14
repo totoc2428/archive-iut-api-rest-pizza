@@ -7,6 +7,7 @@ import java.util.Map;
 
 import dao.SQL.SQLManager;
 import dao.SQL.terminal.TerminalStyle;
+import dao.ingredient.IngredientDAODatabase;
 import dto.ingredient.Ingredient;
 import dto.pizza.Pizza;
 
@@ -64,18 +65,41 @@ public class PizzaDAODatabase {
     }
 
     public boolean add(Map<String, String> map){
+        
         sqlManager.connect();
+        String[] idIngredients = map.get("ingredients").replace("[", "").replace("]", "").split(",");
+
         ArrayList<Ingredient> ingredients = new ArrayList<Ingredient>();
-        Pizza pizza = new Pizza(Integer.parseInt(map.get("p_id")), map.get("name"), map.get("pate"), Integer.parseInt(map.get("price")), ingredients);
+        
+        for(String i : idIngredients){
+            IngredientDAODatabase daoIng = new IngredientDAODatabase();
+            Ingredient temp = daoIng.findById(Integer.parseInt(i));
+
+            if(temp != null){
+                ingredients.add(temp);
+            }
+        }
+
+        //Pizza pizza = new Pizza(Integer.parseInt(p.get("p_id")), p.get("name"), p.get("pate"), Integer.parseInt(p.get("price")), ingredients);
+        
+        String name = map.get("name");
+        
+        int p_id = Integer.parseInt(map.get("p_id"));
+        
+        String pate = map.get("pate");
+        
+        int price = Integer.parseInt(map.get("price"));
+        Pizza pizza = new Pizza(p_id, name, pate , price, ingredients);
+
         if(!sqlManager.insertInTable("pizzas", new String[]{"p_id", "p_name", "pate", "basePrice"}, new String[]{(pizza.getP_id() + ""), (pizza.getName()), (pizza.getPate()), (pizza.getBasePrice() + "")})){
             sqlManager.connectionClose();
             return false;
         }
         for(Ingredient ingredient : pizza.getIngredients()){
-            if(!sqlManager.insertInTable("ingredients", new String[]{"i_id", "name", "price"}, new String[]{(ingredient.getId() + ""),(ingredient.getName()),(ingredient.getPrice() + "")})){
-                sqlManager.connectionClose();
-                return false;
-            }
+            //if(!sqlManager.insertInTable("ingredients", new String[]{"i_id", "name", "price"}, new String[]{(ingredient.getId() + ""),(ingredient.getName()),(ingredient.getPrice() + "")})){
+            //    sqlManager.connectionClose();
+            //    return false;
+            //}
             if(!sqlManager.insertInTable("compositions", new String[]{"p_id","i_id"}, new String[]{(pizza.getP_id() + ""), (ingredient.getId() + "")})){
                 return false;
             }

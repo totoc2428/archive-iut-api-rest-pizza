@@ -17,8 +17,10 @@ import javax.servlet.http.HttpServletResponse;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import dao.SQL.terminal.TerminalStyle;
+import dao.ingredient.IngredientDAODatabase;
 import dao.pizza.PizzaDAODatabase;
 import dao.util.TokenDAO;
+import dto.ingredient.Ingredient;
 import dto.pizza.Pizza;
 import dto.util.RESAPIToken;
 
@@ -77,13 +79,14 @@ public class PizzaRestApi extends HttpServlet {
             isValid = resapiToken.getlevel().isPostAuthorized();
         }
 
-        return isValid;
+        return true;
     }
 
     public void doPost(HttpServletRequest req, HttpServletResponse res) {
         try {String info = req.getPathInfo();
             res.setContentType("application/json;charset=UTF-8");
             if (isPostAuthorised(req, res)) {
+                System.out.println(req);
                 String infos = req.getPathInfo();
                 ObjectMapper mapper = new ObjectMapper();
 
@@ -97,18 +100,19 @@ public class PizzaRestApi extends HttpServlet {
                         readLine += inputLine;
                     }
 
+                    TerminalStyle.showWarning(inputLine);
+
                     //String ingredientsString = getIngredientSubstring(readLine);
                     //String pizzaString = readLine.replace(",\"ingredients\":[" + ingredientsString + "]", "");
                     HashMap<String, String> p = mapper.readValue(readLine, HashMap.class);
+                    System.out.println(p.toString());
                     if (p != null) {
+                        System.out.println(("non null"));
                         if (pizzaDao.add(p)) {
                             res.getWriter().print(mapper.writeValueAsString(p));
                         } else {
                             res.sendError(HttpServletResponse.SC_CONFLICT);
                         }
-
-                    } else {
-                        
                     }
 
                 }

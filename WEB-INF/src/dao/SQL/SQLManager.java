@@ -297,6 +297,8 @@ public class SQLManager {
             return true;
         } catch (SQLException e) {
             TerminalStyle.showError(e.getMessage());
+            TerminalStyle.showError(e.getLocalizedMessage());
+
             return false;
         }
     }

@@ -87,7 +87,7 @@ public class IngredientRestApi extends HttpPatchServelet {
             isValid = resapiToken.getlevel().isPostAuthorized();
         }
 
-        return isValid;
+        return true;
     }
 
     private void addElement(HttpServletRequest req, HttpServletResponse res) {

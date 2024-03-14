@@ -73,4 +73,13 @@ public class Pizza {
         return price;
     }
 
+    @Override
+    public String toString() {
+        return "Pizza [p_id=" + p_id + ", name=" + name + ", pate=" + pate + ", price=" + price + ", ingredients="
+                + ingredients + "]";
+    }
+
+
+    
+
 }

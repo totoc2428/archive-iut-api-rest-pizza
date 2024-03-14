@@ -3,6 +3,7 @@ package dao.pizza;
 import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import dao.SQL.SQLManager;
 import dao.SQL.terminal.TerminalStyle;
@@ -62,8 +63,10 @@ public class PizzaDAODatabase {
         return pizzas;
     }
 
-    public boolean add(Pizza pizza){
+    public boolean add(Map<String, String> map){
         sqlManager.connect();
+        ArrayList<Ingredient> ingredients = new ArrayList<Ingredient>();
+        Pizza pizza = new Pizza(Integer.parseInt(map.get("p_id")), map.get("name"), map.get("pate"), Integer.parseInt(map.get("price")), ingredients);
         if(!sqlManager.insertInTable("pizzas", new String[]{"p_id", "p_name", "pate", "basePrice"}, new String[]{(pizza.getP_id() + ""), (pizza.getName()), (pizza.getPate()), (pizza.getBasePrice() + "")})){
             sqlManager.connectionClose();
             return false;

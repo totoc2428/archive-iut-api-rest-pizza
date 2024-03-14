@@ -4,6 +4,7 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -98,7 +99,7 @@ public class PizzaRestApi extends HttpServlet {
 
                     //String ingredientsString = getIngredientSubstring(readLine);
                     //String pizzaString = readLine.replace(",\"ingredients\":[" + ingredientsString + "]", "");
-                    Pizza p = mapper.readValue(readLine, Pizza.class);
+                    HashMap<String, String> p = mapper.readValue(readLine, HashMap.class);
                     if (p != null) {
                         if (pizzaDao.add(p)) {
                             res.getWriter().print(mapper.writeValueAsString(p));

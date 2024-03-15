@@ -1,22 +1,69 @@
-# **_SAE Pizzeria_**
+# **SAE Pizzeria**
 
-## _Leo Djakam Tientcheu / Charles Coude_
+## Leo Djakam Tientcheu / Charles Coude
 
 # Les Tables
 
 Nos tables se découpent de la manière suivante
 
+
+
 ### Ingredients
 
-Composée des champs **i_id** **_int_** (clé primaire), **name** **_text_** et **price** **_int_** . Cette table représente les différents ingrédients disponibles.
+| type | nom |  |
+| ----- | ------ | ---- |
+| int | i_id | clé primaire |
+| text | name | |
+| int | price | |
+
 
 ### Pizzas
 
-Composée des champs **p_id** **_int_** (clé primaire), **p_name** **_text_** , **pate** **_text_** ainsi que **baseprice** **_int_**;
+| type | nom |  |
+| ----- | ------ | ---- |
+| int | p_id | clé primaire |
+| text | p_name | |
+| text | pate | |
+| int | baseprice | |
 
 ### Compositions
 
-Composée des champs
+| type | nom |  |  |
+| ----- | ------ | ---- | --- |
+| int | i_id | clé primaire | clé étrangère de Ingredient |
+| int | p_id | clé primaire | clé étrangère de Pizzas |
+
+### Users
+
+| type | nom |  |
+| ----- | ------ | ---- |
+| int | u_id | clé primaire |
+| varchar(30) | name | |
+| varchar(50) | email | |
+| varchar(30) | password | |
+
+### Commandes
+
+| type | nom |  |
+| ----- | ------ | ---- |
+| int | c_id | clé primaire |
+| varchar(10) | date | |
+| int | client | clé étrangère de Users |
+| varchar(10) | state | |
+
+### Commandes_compositions
+
+| type | nom |  | |
+| ----- | ------ | ---- | -- |
+| int | c_id | clé primaire | clé étrangère de Commandes |
+| int | p_id | clé primaire | clé étrangère de Pizzas |
+
+### Tokens
+
+| type | nom |  |
+| ----- | ------ | ---- |
+| int | id | clé primaire |
+| int | acessLevel | clé primaire |
 
 # Client Web :
 
@@ -29,15 +76,21 @@ L'accès au client Web de la pizzeria se fait à cette adresse:
 ## DoGet :
 
     Vous n'aurez pas besoin de token pour cette partie.
+    
+*Obtenir la liste de tous les ingrédients*
+    - http://localhost:8080/sae401-pizza/ingredients/ 
 
-    - curl http://localhost:8080/sae401-pizza/ingredients/
-    - curl http://localhost:8080/sae401-pizza/ingredients/3
-    - curl http://localhost:8080/sae401-pizza/ingredients/3/chorizo
+*Obtenir un ingrédient grace a son id*
+    - http://localhost:8080/sae401-pizza/ingredients/ **id**
+
+*Obtenir uniquement le nom d'un ingrédient dont on connait l'id*
+    - http://localhost:8080/sae401-pizza/ingredients/ **id** /name
 
 ## DoPost :
 
     Vous aurez besoin du tokens level 1 : f2962d355fb8d610bdd224b7ae5d490a
 
+*Poster un ingredient*
     - curl -H 'Content-Type: application/json' -d '{"p_id":<id de la nouvelle pizza entre guillemets>,"name":"<nom de la pizza>", "pate":"<type de pate>","price":<prix entre guillemets>,"ingredients":"[<différents id d'ingrédients déjà existants séparé par des virgules>]" }' -X POST http://localhost:8080/sae401-pizza/ingredients/?key=f2962d355fb8d610bdd224b7ae5d490a id=3 name="chorizo"
 
 ## DoDelete :

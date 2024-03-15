@@ -1,7 +1,10 @@
 package controleurs.commandes;
 
+import java.io.BufferedReader;
 import java.io.IOException;
+import java.io.InputStreamReader;
 import java.util.ArrayList;
+import java.util.HashMap;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -59,6 +62,55 @@ public class CommandeRestApi extends HttpPatchServelet {
             res.sendError(HttpServletResponse.SC_UNAUTHORIZED);
         }
 
+    }
+
+    /////////////////////////////// POST////////////////////////////////
+    @Override
+    public void doPost(HttpServletRequest req, HttpServletResponse res) {
+        res.setContentType(CONTENT_TYPE);
+        if (AuthorizationCheckRestAPI.isPostAuthorised(req, res)) {
+            String infos = req.getPathInfo();
+            ObjectMapper mapper = new ObjectMapper();
+
+            if (infos == null || infos.equals("/")) {
+                try {
+                    String inputLine;
+                    String readLine = "";
+
+                    BufferedReader in = new BufferedReader(new InputStreamReader(req.getInputStream()));
+
+                    while ((inputLine = in.readLine()) != null) {
+                        readLine += inputLine;
+                    }
+
+                    TerminalStyle.showWarning(inputLine);
+
+                    @SuppressWarnings("unchecked")
+                    HashMap<String, String> mapC = mapper.readValue(readLine, HashMap.class);
+                    if (mapC != null) {
+                        if (CommandeDAO.addCommandWithMap(mapC)) {
+                            res.getWriter().print(mapper.writeValueAsString(mapC));
+                        } else {
+                            res.sendError(HttpServletResponse.SC_CONFLICT);
+                        }
+                    }
+                } catch (IOException e) {
+                    TerminalStyle.showError(e.getMessage());
+                }
+            } else {
+                try {
+                    res.sendError(HttpServletResponse.SC_BAD_REQUEST);
+                } catch (IOException e) {
+                    TerminalStyle.showError(e.getMessage());
+                }
+            }
+        } else {
+            try {
+                res.sendError(HttpServletResponse.SC_UNAUTHORIZED);
+            } catch (IOException e) {
+                TerminalStyle.showError(e.getMessage());
+            }
+        }
     }
 
     /////////////////////////////// PATCH ////////////////////////////////

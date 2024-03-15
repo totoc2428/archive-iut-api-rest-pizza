@@ -2,9 +2,10 @@ package dao.commandes;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Date;
-import java.util.HashMap;
+import java.util.Map;
 
 import dao.DAO;
 import dao.SQL.terminal.TerminalStyle;
@@ -79,7 +80,7 @@ public abstract class CommandeDAO extends DAO {
         User user = UserDAO.findUserById(client);
         CommandeState commandeState = CommandeState.valueOf(state);
 
-        HashMap<Pizza, Integer> pizzas = new HashMap<Pizza, Integer>();
+        ArrayList<Pizza> pizzas = new ArrayList<Pizza>();
 
         sqlManager.connect();
 
@@ -90,12 +91,7 @@ public abstract class CommandeDAO extends DAO {
                 int p_id = rs.getInt(1);
                 Pizza pizza = PizzaDAO.findById(p_id);
 
-                if (pizzas.keySet().contains(pizza)) {
-                    pizzas.put(pizza, pizzas.get(pizza) + 1);
-                } else {
-
-                    pizzas.put(pizza, 0);
-                }
+                pizzas.add(pizza);
             }
         } catch (SQLException e) {
             TerminalStyle.showError(e.getMessage());
@@ -105,5 +101,39 @@ public abstract class CommandeDAO extends DAO {
 
         return new Commande(c_id, date, commandeState, user, pizzas);
 
+    }
+
+    public static boolean addCommand(Commande commande) {
+
+        sqlManager.connect();
+
+        boolean added = sqlManager.insertInTable(TABLE_NAME, TABLE_COLUMMS, new String[] { commande.getId() + "",
+                commande.getDate().toString(), commande.getUser().getU_id() + "", commande.getState().name() });
+
+        sqlManager.closeConnection();
+
+        return added;
+    }
+
+    public static boolean addCommandWithMap(Map<String, String> map) {
+
+        int c_id = Integer.parseInt(map.get("c_id"));
+        Date date = Date.from(Instant.parse(map.get("date")));
+        CommandeState commandeState = CommandeState.valueOf(map.get("state"));
+        User user = UserDAO.findUserById(Integer.parseInt(map.get("client")));
+
+        String[] pizzasList = map.get("pizzas").replace("[]", "").replace("]", "").split(",");
+
+        ArrayList<Pizza> pizzas = new ArrayList<Pizza>();
+        for (String strId : pizzasList) {
+            int p_id = Integer.parseInt(strId);
+            Pizza pizza = PizzaDAO.findById(p_id);
+
+            pizzas.add(pizza);
+        }
+
+        Commande commande = new Commande(c_id, date, commandeState, user, pizzas);
+
+        return addCommand(commande);
     }
 }

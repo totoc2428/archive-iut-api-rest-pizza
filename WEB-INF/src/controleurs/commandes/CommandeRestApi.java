@@ -10,8 +10,6 @@ import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
-
-import com.fasterxml.jackson.annotation.JsonTypeInfo.Id;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import controleurs.HttpPatchServelet;
@@ -26,47 +24,50 @@ public class CommandeRestApi extends HttpPatchServelet {
 
     /////////////////////////////// GET ////////////////////////////////
     @Override
-    public void doGet(HttpServletRequest req, HttpServletResponse res)
-            throws ServletException, IOException, java.io.IOException {
+    public void doGet(HttpServletRequest req, HttpServletResponse res) {
         res.setContentType(CONTENT_TYPE);
-        if (AuthorizationCheckRestAPI.isGetAuthorised(req, res)) {
-            ObjectMapper objectMapper = new ObjectMapper();
-            String info = req.getPathInfo();
+        try {
+            if (AuthorizationCheckRestAPI.isGetAuthorised(req, res)) {
+                ObjectMapper objectMapper = new ObjectMapper();
+                String info = req.getPathInfo();
 
-            if (info == null || info.equals("/")) {
-                ArrayList<Commande> c = CommandeDAO.findAllCommand();
-                String jsonstring = objectMapper.writeValueAsString(c);
-                res.getWriter().print(jsonstring);
+                if (info == null || info.equals("/")) {
+                    ArrayList<Commande> c = CommandeDAO.findAllCommand();
+                    String jsonstring = objectMapper.writeValueAsString(c);
+                    res.getWriter().print(jsonstring);
 
-            } else {
-                String[] splits = info.split("/");
-                String id = splits[1];
-                Commande c = null;
-                if (splits.length == 3 && splits[2].equals("prixfinal")) {
-                    c = CommandeDAO.findById(Integer.parseInt(id));
-                    res.getWriter().print(c.getPrice());
                 } else {
-                    try {
-
+                    String[] splits = info.split("/");
+                    String id = splits[1];
+                    Commande c = null;
+                    if (splits.length == 3 && splits[2].equals("prixfinal")) {
                         c = CommandeDAO.findById(Integer.parseInt(id));
-                    } catch (Exception e) {
-                        TerminalStyle.showError(e.getMessage());
-                        c = CommandeDAO.findById(Integer.parseInt(id));
-                    }
-
-                    if (c == null) {
-                        res.sendError(HttpServletResponse.SC_NOT_FOUND);
-                    }
-                    if (splits.length == 3 && splits[2].equals("name")) {
-                        res.getWriter().print(objectMapper.writeValueAsString(c));
+                        res.getWriter().print(c.getPrice());
                     } else {
-                        res.getWriter().print(objectMapper.writeValueAsString(c));
-                    }
-                }
+                        try {
 
+                            c = CommandeDAO.findById(Integer.parseInt(id));
+                        } catch (Exception e) {
+                            TerminalStyle.showError(e.getMessage());
+                            c = CommandeDAO.findById(Integer.parseInt(id));
+                        }
+
+                        if (c == null) {
+                            res.sendError(HttpServletResponse.SC_NOT_FOUND);
+                        }
+                        if (splits.length == 3 && splits[2].equals("name")) {
+                            res.getWriter().print(objectMapper.writeValueAsString(c));
+                        } else {
+                            res.getWriter().print(objectMapper.writeValueAsString(c));
+                        }
+                    }
+
+                }
+            } else {
+                res.sendError(HttpServletResponse.SC_UNAUTHORIZED);
             }
-        } else {
-            res.sendError(HttpServletResponse.SC_UNAUTHORIZED);
+        } catch (Exception e) {
+            TerminalStyle.showError(e.getMessage());
         }
 
     }

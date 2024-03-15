@@ -12,6 +12,7 @@ import dto.pizza.Pizza;
 
 public abstract class PizzaDAO extends DAO {
     private final static String TABLE_NAME = "pizzas";
+    @SuppressWarnings("unused")
     private final static String[] TABLE_COLUMMS = new String[] { "p_id", "p_name", "pate", "basePrice" };
 
     public static Pizza findById(int id) {
@@ -128,9 +129,9 @@ public abstract class PizzaDAO extends DAO {
         sqlManager.closeConnection();
     }
 
-    public static void addIngredient(int pid, int iid){
+    public static void addIngredient(int pid, int iid) {
         sqlManager.connect();
-        sqlManager.insertInTable("compositions", new String[]{"p_id" , "i_id"}, new String[]{pid + "", iid + ""});
+        sqlManager.insertInTable("compositions", new String[] { "p_id", "i_id" }, new String[] { pid + "", iid + "" });
         sqlManager.closeConnection();
     }
 

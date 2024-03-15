@@ -1,0 +1,23 @@
+meta {
+  name: post ingredient into pizza
+  type: http
+  seq: 7
+}
+
+post {
+  url: http://localhost:8080/sae401-pizza/pizzas/1?key=d1049e08363631e11367c606488b40df
+  body: json
+  auth: none
+}
+
+query {
+  key: d1049e08363631e11367c606488b40df
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {"ingredient":"[8,9]"}
+}

@@ -5,6 +5,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -123,9 +124,14 @@ public class PizzaRestApi extends HttpServlet {
                         while((inputLine = in.readLine()) != null){
                             readLine += inputLine;
                         }
-                        String[] ingredients = mapper.readValue(readLine, String[].class);
-                        if(ingredients != null){
-                            for(String i : ingredients){
+                        System.out.println(readLine);
+
+                        HashMap<String,String> ingredients = mapper.readValue(readLine, HashMap.class);
+                        String[] ilist = ingredients.get("ingredient").replace("[", "").replace("]", "").split(",");
+                        System.out.println(ingredients);
+                        if( ilist!= null){
+                            for(String i : ilist){
+                                System.out.println(i);
                                 PizzaDAO.addIngredient(Integer.parseInt(splits[1]), Integer.parseInt(i));
                             }
                         }

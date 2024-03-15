@@ -387,6 +387,145 @@
           }
         }
       ]
+    },
+    {
+      "type": "folder",
+      "name": "commandes",
+      "items": [
+        {
+          "type": "http",
+          "name": "ajout de commande",
+          "seq": 1,
+          "request": {
+            "url": "http://localhost:8080/sae401-pizza/commandes?key=d1049e08363631e11367c606488b40df",
+            "method": "POST",
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json",
+                "enabled": true
+              }
+            ],
+            "body": {
+              "mode": "json",
+              "json": "{\"c_id\":\"10\",\n\"date\":\"2024-03-10\",\n\"state\":\"DONE\",\n\"client\":\"1\",\n\"pizzas\":\"[1,2,3,4]\"\n}",
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "auth": {
+              "mode": "none",
+              "basic": {
+                "username": "",
+                "password": ""
+              },
+              "bearer": {
+                "token": ""
+              }
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [],
+            "tests": "",
+            "query": [
+              {
+                "name": "key",
+                "value": "d1049e08363631e11367c606488b40df",
+                "enabled": true
+              }
+            ]
+          }
+        },
+        {
+          "type": "http",
+          "name": "get commande  price by id",
+          "seq": 4,
+          "request": {
+            "url": "http://localhost:8080/sae401-pizza/commandes/1/prixfinal",
+            "method": "GET",
+            "headers": [],
+            "body": {
+              "mode": "none",
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "auth": {
+              "mode": "none",
+              "basic": {
+                "username": "",
+                "password": ""
+              },
+              "bearer": {
+                "token": ""
+              }
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [],
+            "tests": "",
+            "query": []
+          }
+        },
+        {
+          "type": "http",
+          "name": "get commande by id",
+          "seq": 3,
+          "request": {
+            "url": "http://localhost:8080/sae401-pizza/commandes/1",
+            "method": "GET",
+            "headers": [],
+            "body": {
+              "mode": "none",
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "auth": {
+              "mode": "none",
+              "basic": {
+                "username": "",
+                "password": ""
+              },
+              "bearer": {
+                "token": ""
+              }
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [],
+            "tests": "",
+            "query": []
+          }
+        },
+        {
+          "type": "http",
+          "name": "get toutes les commandes",
+          "seq": 2,
+          "request": {
+            "url": "http://localhost:8080/sae401-pizza/commandes",
+            "method": "GET",
+            "headers": [],
+            "body": {
+              "mode": "none",
+              "formUrlEncoded": [],
+              "multipartForm": []
+            },
+            "auth": {
+              "mode": "none",
+              "basic": {
+                "username": "",
+                "password": ""
+              },
+              "bearer": {
+                "token": ""
+              }
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [],
+            "tests": "",
+            "query": []
+          }
+        }
+      ]
     }
   ],
   "environments": []

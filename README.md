@@ -54,3 +54,10 @@ L'accès au client Web de la pizzeria se fait à cette adresse:
 
     - curl http://localhost:8080/sae401-pizza/pizzas/
     - curl http://localhost:8080/sae401-pizza/pizzas/3
+
+
+# base de la requete 
+curl --request POST \
+  --url 'http://localhost:8080/sae401-pizza/pizzas?key=d1049e08363631e11367c606488b40df' \
+  --header 'Content-Type: application/json' \
+  --data '{"p_id":"99", "name":"brunos special deluxe","pate":"onctueuse","price":"23","ingredients":"[1,2,3]"}'

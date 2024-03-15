@@ -128,4 +128,10 @@ public abstract class PizzaDAO extends DAO {
         sqlManager.closeConnection();
     }
 
+    public static void addIngredient(int pid, int iid){
+        sqlManager.connect();
+        sqlManager.insertInTable("compositions", new String[]{"p_id" , "i_id"}, new String[]{pid + "", iid + ""});
+        sqlManager.closeConnection();
+    }
+
 }

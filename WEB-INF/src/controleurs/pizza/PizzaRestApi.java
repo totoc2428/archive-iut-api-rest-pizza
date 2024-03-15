@@ -17,6 +17,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import dao.SQL.terminal.TerminalStyle;
 import dao.pizza.PizzaDAO;
 import dao.util.TokenDAO;
+import dto.ingredient.Ingredient;
 import dto.pizza.Pizza;
 import dto.util.RESAPIToken;
 
@@ -113,8 +114,22 @@ public class PizzaRestApi extends HttpServlet {
                     }
 
                 } else {
-                    // String[] splits = infos.split("/");
-                    // TODO add post ingrédient dans une pizza
+                    String[] splits = infos.split("/");
+                    if(splits.length == 2){
+                        String inputLine;
+                        String readLine = "";
+                        BufferedReader in = new BufferedReader(new InputStreamReader(req.getInputStream()));
+
+                        while((inputLine = in.readLine()) != null){
+                            readLine += inputLine;
+                        }
+                        String[] ingredients = mapper.readValue(readLine, String[].class);
+                        if(ingredients != null){
+                            for(String i : ingredients){
+                                PizzaDAO.addIngredient(Integer.parseInt(splits[1]), Integer.parseInt(i));
+                            }
+                        }
+                    }
                 }
 
             }

@@ -40,7 +40,7 @@ CREATE TABLE users(
 
 CREATE TABLE commandes(
     c_id int primary key,
-    date date,
+    date VARCHAR(10),
     client int,
     state VARCHAR(15),
     CONSTRAINT fk_client FOREIGN KEY (client) REFERENCES users(u_id) ON DELETE CASCADE 

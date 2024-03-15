@@ -1,0 +1,28 @@
+meta {
+  name: ajout de commande
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://localhost:8080/sae401-pizza/commandes?key=d1049e08363631e11367c606488b40df
+  body: json
+  auth: none
+}
+
+query {
+  key: d1049e08363631e11367c606488b40df
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {"c_id":"10",
+  "date":"2024-03-10",
+  "state":"DONE",
+  "client":"1",
+  "pizzas":"[1,2,3,4]"
+  }
+}

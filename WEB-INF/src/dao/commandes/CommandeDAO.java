@@ -2,9 +2,8 @@ package dao.commandes;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.time.Instant;
+import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.Map;
 
 import dao.DAO;
@@ -33,7 +32,7 @@ public abstract class CommandeDAO extends DAO {
         try {
             while (rs.next()) {
                 int c_id = rs.getInt(1);
-                Date date = rs.getDate(2);
+                String date = rs.getString(2);
                 int client = rs.getInt(3);
                 String state = rs.getString(4);
 
@@ -59,7 +58,9 @@ public abstract class CommandeDAO extends DAO {
 
         try {
             while (rs.next()) {
-                Date date = rs.getDate(2);
+                String date = rs.getString(2);
+                System.out.println(date);
+                System.out.println(LocalDate.parse(date));
                 int client = rs.getInt(3);
                 String state = rs.getString(4);
 
@@ -75,7 +76,7 @@ public abstract class CommandeDAO extends DAO {
         return commande;
     }
 
-    private static Commande buildCommande(int c_id, Date date, int client, String state) {
+    private static Commande buildCommande(int c_id, String date, int client, String state) {
 
         User user = UserDAO.findUserById(client);
         CommandeState commandeState = CommandeState.valueOf(state);
@@ -118,14 +119,15 @@ public abstract class CommandeDAO extends DAO {
     public static boolean addCommandWithMap(Map<String, String> map) {
 
         int c_id = Integer.parseInt(map.get("c_id"));
-        Date date = Date.from(Instant.parse(map.get("date")));
+        String date = map.get("date");
         CommandeState commandeState = CommandeState.valueOf(map.get("state"));
         User user = UserDAO.findUserById(Integer.parseInt(map.get("client")));
 
-        String[] pizzasList = map.get("pizzas").replace("[]", "").replace("]", "").split(",");
+        String[] pizzasList = map.get("pizzas").replace("[", "").replace("]", "").split(",");
 
         ArrayList<Pizza> pizzas = new ArrayList<Pizza>();
         for (String strId : pizzasList) {
+            System.out.println(strId);
             int p_id = Integer.parseInt(strId);
             Pizza pizza = PizzaDAO.findById(p_id);
 

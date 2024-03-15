@@ -1,20 +1,25 @@
-# ***SAE Pizzeria***
-## *Leo Djakam Tientcheu / Charles Coude*
+# **_SAE Pizzeria_**
+
+## _Leo Djakam Tientcheu / Charles Coude_
 
 # Les Tables
+
 Nos tables se découpent de la manière suivante
 
 ### Ingredients
-Composée des champs **i_id** ***int*** (clé primaire), **name** ***text*** et **price** ***int*** . Cette table représente les différents ingrédients disponibles.
+
+Composée des champs **i_id** **_int_** (clé primaire), **name** **_text_** et **price** **_int_** . Cette table représente les différents ingrédients disponibles.
 
 ### Pizzas
-Composée des champs **p_id** ***int*** (clé primaire), **p_name** ***text*** , **pate** ***text*** ainsi que **baseprice** ***int***;
+
+Composée des champs **p_id** **_int_** (clé primaire), **p_name** **_text_** , **pate** **_text_** ainsi que **baseprice** **_int_**;
 
 ### Compositions
-Composée des champs 
 
+Composée des champs
 
 # Client Web :
+
 L'accès au client Web de la pizzeria se fait à cette adresse:
 
     http://localhost:8080/sae401-pizza/
@@ -55,9 +60,9 @@ L'accès au client Web de la pizzeria se fait à cette adresse:
     - curl http://localhost:8080/sae401-pizza/pizzas/
     - curl http://localhost:8080/sae401-pizza/pizzas/3
 
+# base de la requete
 
-# base de la requete 
 curl --request POST \
-  --url 'http://localhost:8080/sae401-pizza/pizzas?key=d1049e08363631e11367c606488b40df' \
-  --header 'Content-Type: application/json' \
-  --data '{"p_id":"99", "name":"brunos special deluxe","pate":"onctueuse","price":"23","ingredients":"[1,2,3]"}'
+ --url 'http://localhost:8080/sae401-pizza/pizzas?key=d1049e08363631e11367c606488b40df' \
+ --header 'Content-Type: application/json' \
+ --data '{"p_id":"99", "name":"brunos special deluxe","pate":"onctueuse","price":"23","ingredients":"[1,2,3]"}'

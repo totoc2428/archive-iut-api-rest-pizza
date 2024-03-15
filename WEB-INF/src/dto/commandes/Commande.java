@@ -1,14 +1,14 @@
 package dto.commandes;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Date;
 
 import dto.pizza.Pizza;
 import dto.utilisateur.User;
 
 public class Commande {
     private int id;
-    private Date date;
+    private String date;
     private CommandeState state;
     private User user;
     private ArrayList<Pizza> pizzas;
@@ -16,7 +16,7 @@ public class Commande {
     public Commande() {
     }
 
-    public Commande(int id, Date date, CommandeState state, User user, ArrayList<Pizza> pizzas) {
+    public Commande(int id, String date, CommandeState state, User user, ArrayList<Pizza> pizzas) {
         this.id = id;
         this.date = date;
         this.state = state;
@@ -28,7 +28,7 @@ public class Commande {
         return id;
     }
 
-    public Date getDate() {
+    public String getDate() {
         return date;
     }
 

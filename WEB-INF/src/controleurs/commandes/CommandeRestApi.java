@@ -11,6 +11,7 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
+import com.fasterxml.jackson.annotation.JsonTypeInfo.Id;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import controleurs.HttpPatchServelet;
@@ -41,22 +42,28 @@ public class CommandeRestApi extends HttpPatchServelet {
                 String[] splits = info.split("/");
                 String id = splits[1];
                 Commande c = null;
-                try {
-
+                if (splits.length == 3 && splits[2].equals("prixfinal")) {
                     c = CommandeDAO.findById(Integer.parseInt(id));
-                } catch (Exception e) {
-                    TerminalStyle.showError(e.getMessage());
-                    c = CommandeDAO.findById(Integer.parseInt(id));
-                }
-
-                if (c == null) {
-                    res.sendError(HttpServletResponse.SC_NOT_FOUND);
-                }
-                if (splits.length == 3 && splits[2].equals("name")) {
-                    res.getWriter().print(objectMapper.writeValueAsString(c));
+                    res.getWriter().print(c.getPrice());
                 } else {
-                    res.getWriter().print(objectMapper.writeValueAsString(c));
+                    try {
+
+                        c = CommandeDAO.findById(Integer.parseInt(id));
+                    } catch (Exception e) {
+                        TerminalStyle.showError(e.getMessage());
+                        c = CommandeDAO.findById(Integer.parseInt(id));
+                    }
+
+                    if (c == null) {
+                        res.sendError(HttpServletResponse.SC_NOT_FOUND);
+                    }
+                    if (splits.length == 3 && splits[2].equals("name")) {
+                        res.getWriter().print(objectMapper.writeValueAsString(c));
+                    } else {
+                        res.getWriter().print(objectMapper.writeValueAsString(c));
+                    }
                 }
+
             }
         } else {
             res.sendError(HttpServletResponse.SC_UNAUTHORIZED);

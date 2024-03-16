@@ -3,73 +3,71 @@
 <head>
     <title>La pizza</title>
     <meta charset="UTF-8">
-    <link rel='stylesheet' href='/sae401-pizza/style.css'>
+    <link rel='stylesheet' href='/sae401-pizza/style/style.css'>
     <script src='/sae401-pizza/script/script.js'></script>
 </head>
 
 <body>
-    <section class="listed">
-        <section class="authorization">
-            <h1>Autorisations :</h1>
-            <form class="edit">
-                <input name="tokenKey" type="text" placeholder="Token" value="933845da78cf4fbba37365cf0f48d4e4">
-                <button>🔁 Mettre à jour</button>
+    <section class="authorization">
+        <h1>Autorisations :</h1>
+        <form class="edit">
+            <input name="tokenKey" type="text" placeholder="Token" value="933845da78cf4fbba37365cf0f48d4e4">
+            <button>🔁 Mettre à jour</button>
+        </form>
+    </section>
+    <section class="ingredients">
+        <h1>Ingredients :</h1>
+        <div class="data">
+            <h2>Données :</h2>
+            <button class="reload">🔁 Rafraichir</button>
+            <table>
+                <thead>
+                    <tr>
+                        <td>ID</td>
+                        <td>Nom</td>
+                        <td>Prix</td>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </div>
+        <div class="add">
+            <h2>Ajouts :</h2>
+            <form>
+                <input type="number" placeholder="id" name="i_id" required>
+                <input type="text" placeholder="nom" name="name" required>
+                <input type="number" placeholder="prix en euros" name="price" required>
+                <button>Ajouter</button>
             </form>
-        </section>
-        <section class="ingredients">
-            <h1>Ingredients :</h1>
-            <div class="data">
-                <h2>Données :</h2>
-                <button class="reload">🔁 Rafraichir</button>
-                <table>
-                    <thead>
-                        <tr>
-                            <td>ID</td>
-                            <td>Nom</td>
-                            <td>Prix</td>
-                        </tr>
-                    </thead>
-                    <tbody>
-                    </tbody>
-                </table>
-            </div>
-            <div class="add">
-                <h2>Ajouts :</h2>
-                <form>
-                    <input type="number" placeholder="id" name="i_id" required>
-                    <input type="text" placeholder="nom" name="name" required>
-                    <input type="number" placeholder="prix en euros" name="price" required>
-                    <button>Ajouter</button>
-                </form>
-            </div>
-        </section>
-        <section class="pizzas">
-            <h1>Pizza :</h1>
-            <div class="data">
-                <h2>Données :</h2>
-                <button class="reload">🔁 Rafraichir</button>
-                <table>
-                    <thead>
-                        <tr>
-                            <td>ID</td>
-                            <td>Nom</td>
-                            <td>Prix</td>
-                        </tr>
-                    </thead>
-                    <tbody>
-                    </tbody>
-                </table>
-            </div>
-            <div class="add">
-                <form>
-                    <input type="number" placeholder="id" name="p_id" required>
-                    <input type="text" placeholder="nom" name="p_name" required>
-                    <input type="text" placeholder="type de pate" name="pate" required>
-                    <input type="number" placeholder="prix en euros" name="basePrice" required>
-                    <input type="text" placeholder="id des ingredients séparé par un espace" name="ingredients" required>
-                    <button>Ajouter</button>
-                </form>
-            </div>
-        </section>
+        </div>
+    </section>
+    <section class="pizzas">
+        <h1>Pizza :</h1>
+        <div class="data">
+            <h2>Données :</h2>
+            <button class="reload">🔁 Rafraichir</button>
+            <table>
+                <thead>
+                    <tr>
+                        <td>ID</td>
+                        <td>Nom</td>
+                        <td>Prix</td>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </div>
+        <div class="add">
+            <form>
+                <input type="number" placeholder="id" name="p_id" required>
+                <input type="text" placeholder="nom" name="p_name" required>
+                <input type="text" placeholder="type de pate" name="pate" required>
+                <input type="number" placeholder="prix en euros" name="basePrice" required>
+                <input type="text" placeholder="id des ingredients séparé par un espace" name="ingredients" required>
+                <button>Ajouter</button>
+            </form>
+        </div>
     </section>
 </body>

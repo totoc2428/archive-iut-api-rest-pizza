@@ -1,0 +1,56 @@
+:root{
+    --color_1: #008000;
+    --color_2:#ff0000;
+    --color_3:#da9006;
+    --color_4:#bd6b00;
+    --color_5: #ffffff;
+}
+
+body{
+    display: flex;
+    background: var(--color_4);
+    font-family: Arial, Helvetica, sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    
+    border: var(--color_1) var(--color_2) var(--color_5) 1rem double;
+}
+
+body section{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: var(--color_3);
+    margin: 1%;
+    padding: 1%;
+
+    border-image-source: linear-gradient(var(--color_1), var(--color_5), var(--color_2));
+    border-image-slice: 1;
+    border-image-width: 5px;
+    border-image-outset: 0;
+    border-style: solid;
+    border-width: 5px;
+}
+
+body section div, body section form{
+    padding: 1%;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+}
+
+button, input{
+    outline: none;
+    border: none;
+    background: var(--color_4);
+    border-radius: 0.5rem;
+    margin-top: 0.25rem;
+    margin-bottom: 0.25rem;
+    padding: 0.25rem;
+    font-size: 125%;
+}
+
+button{
+    cursor: pointer;
+}

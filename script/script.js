@@ -356,3 +356,38 @@ function addPizzasInTable(pizzasAddForm) {
     xhr.send(JSON.stringify(pizza));
 }
 
+//Commandes :
+
+function initCommandes(){
+    const commandesSection = document.querySelector('section.commandes');
+
+    //pizzas data table :
+    const commandesData = commandesSection.querySelector('div.data');
+    const commandesDataReload = commandesData.querySelector('button.reload');
+    const commandesDataTab = commandesData.querySelector('table');
+    
+    //do init request
+    pizzasTabRequest(commandesDataTab);
+    
+    // when we reload data
+    commandesDataReload.addEventListener('click', event => {
+        event.preventDefault();
+        pizzasTabRequest(commandesDataTab);
+    });
+
+    //pizzas modif :
+    const commandesAdd = commandesSection.querySelector('div.add');
+    const commandesAddForm = commandesAdd.querySelector('form');
+    const commandesAddFormSubmit = commandesAddForm.querySelector('button');
+
+    if (isPostAuthorised) {
+        commandesAdd.style.display = 'flex';
+        commandesAddFormSubmit.addEventListener('click', event => {
+            event.preventDefault();
+            addIngredientsInTable(commandesAddForm);
+        });
+    } else {
+        commandesAdd.style.display = 'none';
+    }
+}
+

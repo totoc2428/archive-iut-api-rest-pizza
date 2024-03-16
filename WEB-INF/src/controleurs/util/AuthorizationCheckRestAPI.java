@@ -23,7 +23,7 @@ public class AuthorizationCheckRestAPI extends HttpServlet {
             throws ServletException, IOException, java.io.IOException {
         res.setContentType("application/json;charset=UTF-8");
 
-        if (isAuthorised(req, res)) {
+        if (isGetAuthorised(req, res)) {
             String info = req.getPathInfo();
             if (info == null || info.equals("/")) {
                 getAll(req, res);
@@ -31,10 +31,6 @@ public class AuthorizationCheckRestAPI extends HttpServlet {
                 getById(req, res, info);
             }
         }
-    }
-
-    private boolean isAuthorised(HttpServletRequest req, HttpServletResponse res) {
-        return true;
     }
 
     private void getAll(HttpServletRequest req, HttpServletResponse res) {

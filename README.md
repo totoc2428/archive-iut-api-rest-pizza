@@ -62,6 +62,11 @@ Nos tables se découpent de la manière suivante
 | int  | id         | clé primaire |
 | int  | acessLevel | clé primaire |
 
+**Attention** vous aurez besoin de tokens pour effectuer les requetes POST, DELETE et PATCH
+POST : token level 1 : 933845da78cf4fbba37365cf0f48d4e4
+DELETE : token level 3 : f50e7aaeffb75d2576e15184163929f8
+PATCH : token level 4 : d1049e08363631e11367c606488b40df
+
 # Client Web :
 
 L'accès au client Web de la pizzeria se fait à cette adresse:
@@ -70,7 +75,7 @@ L'accès au client Web de la pizzeria se fait à cette adresse:
 
 # Ingredients :
 
-## DoGet :
+## Get :
 
     Vous n'aurez pas besoin de token pour cette partie.
 
@@ -80,35 +85,75 @@ _Obtenir un ingrédient grace a son id_ - http://localhost:8080/sae401-pizza/ing
 
 _Obtenir uniquement le nom d'un ingrédient dont on connait l'id_ - http://localhost:8080/sae401-pizza/ingredients/ **id** /name
 
-## DoPost :
+## Post :
 
     Vous aurez besoin du tokens level 1 : f2962d355fb8d610bdd224b7ae5d490a
 
-_Poster un ingredient_ - curl -H 'Content-Type: application/json' -d '{"p_id":<id de la nouvelle pizza entre guillemets>,"name":"<nom de la pizza>", "pate":"<type de pate>","price":<prix entre guillemets>,"ingredients":"[<différents id d'ingrédients déjà existants séparé par des virgules>]" }' -X POST http://localhost:8080/sae401-pizza/ingredients/?key=f2962d355fb8d610bdd224b7ae5d490a id=3 name="chorizo"
+Pour poster un ingredient, votre json devra avoir la forme suivante:
 
-## DoDelete :
+     "{"name":"<nom de l'ingrédient>","price":<prix de l'ingrédient>,"id":<id de l'ingredient>}"
+
+## Delete :
 
     Vous aurez besoin du tokens level 3 : f50e7aaeffb75d2576e15184163929f8
 
     - curl DELETE http://localhost:8080/sae401-pizza/ingredients/3?key=f50e7aaeffb75d2576e15184163929f8
 
-## DOPatch :
+## Patch :
 
     Vous aurez besoin du tokens level 4 : d1049e08363631e11367c606488b40df
     - curl PATCH "http://localhost:8080/sae401-pizza/ingredients/4?key=d1049e08363631e11367c606488b40df&name=lardons&price=30"
 
 # Pizza :
 
-## DoGet :
+## Get :
 
     Vous n'aurez pas besoin de token pour cette partie.
 
-    - curl http://localhost:8080/sae401-pizza/pizzas/
-    - curl http://localhost:8080/sae401-pizza/pizzas/3
+Obtenir toutes les pizzas : - http://localhost:8080/sae401-pizza/pizzas/
 
-# base de la requete
+Obtenir une pizza grâce à son id: - http://localhost:8080/sae401-pizza/pizzas/ **id**
 
-    curl --request POST \
-    --url 'http://localhost:8080/sae401-pizza/pizzas?key=d1049e08363631e11367c606488b40df' \
-    --header 'Content-Type: application/json' \
-    --data '{"p_id":"99", "name":"brunos special deluxe","pate":"onctueuse","price":"23","ingredients":"[1,2,3]"}'
+Obtenir le prix final de la pizza - http://localhost:8080/sae401-pizza/pizzas/ **id** /prixfinal
+
+## Post :
+
+Ajouter une pizza
+http://localhost:8080/sae401-pizza/pizzas?key=d1049e08363631e11367c606488b40df
+
+    json: "{"p_id":"<id>", "name":"<nom de la pizza>","pate":"<type de pate>","price":"<prix>","ingredients":"[<id des différents ingredients séparés par des virgules>]"}"
+
+Ajouter un ingredient à une pizza
+http://localhost:8080/sae401-pizza/pizzas/ **id** ?key=d1049e08363631e11367c606488b40df
+
+    json: "{[<id des ingredients à ajouter séparés par des virgules>]}
+
+## Delete:
+
+Supprimer une pizza
+http://localhost:8080/sae401-pizza/pizzas/ **id** ?key=d1049e08363631e11367c606488b40df
+
+Supprimer un ingrédient d'une pizza
+http://localhost:8080/sae401-pizza/pizzas/ **id de la pizza** / **id de l'ingredient** ?key=d1049e08363631e11367c606488b40df
+
+# Commandes:
+
+## Get:
+
+Obtenir toutes les commandes:
+-http://localhost:8080/sae401-pizza/commandes/
+
+Obtenir une commande grâce à son id:
+-http://localhost:8080/sae401-pizza/commandes/ **id**
+
+Obtenir le prix d'une commande grâce à son id:
+-http://localhost:8080/sae401-pizza/commandes **id** /prixfinal
+
+## Post:
+
+Ajout d'une commande
+-http://localhost:8080/sae401-pizza/commandes
+
+    json:{"c_id":"<id>","date":"<date au format yyyy-mm-dd>","state":"<etat de la commande (DONE/DO/WAITING)>","client":"<id du client>","pizzas":\"[<id des différentes pizzas de la commande séparés par des virgules>]"}
+
+# Token

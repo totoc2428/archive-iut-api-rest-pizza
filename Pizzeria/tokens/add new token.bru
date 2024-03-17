@@ -1,0 +1,16 @@
+meta {
+  name: add new token
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://localhost:8080/sae401-pizza/authorization/add/1?u_id=1&password=1234
+  body: none
+  auth: none
+}
+
+query {
+  u_id: 1
+  password: 1234
+}

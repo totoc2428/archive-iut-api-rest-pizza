@@ -157,3 +157,36 @@ Ajout d'une commande
     json:{"c_id":"<id>","date":"<date au format yyyy-mm-dd>","state":"<etat de la commande (DONE/DO/WAITING)>","client":"<id du client>","pizzas":\"[<id des différentes pizzas de la commande séparés par des virgules>]"}
 
 # Token
+
+## Fonctionement :
+
+### Niveaux :
+
+#### Explications :
+
+- Les tokens fonctionnent avec des niveaux <levels>.
+- Ces niveaux vont de 1 à 4.
+- Il sont progréssifs :
+  - Chaque niveau valide tout les niveau précédents.
+
+#### Niveaux et significations :
+
+- LEVEL_1 : GET
+- LEVEL_2 : POST
+- LEVEL_3 : DELETE
+- LEVEL_4 : ALTER/PATCH
+
+## Requêtes :
+
+### Get :
+
+- Pour verifier un token :
+  curl -X GET -d http://localhost:8080/sae401-pizza/authorization/check/<tokenId>
+
+Va donner null si le token n'est pas dans la base de données.
+Sinon va renvoyer le token et c'est son niveau.
+
+### Post :
+
+- Pour obtenir un token de niveau 1 :
+  curl -X POST -d "u_id=1&password=1234" http://localhost:8080/sae401-pizza/authorization/add/1

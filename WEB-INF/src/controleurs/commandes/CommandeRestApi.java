@@ -6,7 +6,6 @@ import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -123,8 +122,12 @@ public class CommandeRestApi extends HttpPatchServelet {
 
     /////////////////////////////// PATCH ////////////////////////////////
     @Override
-    public void doPatch(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
-        throw new UnsupportedOperationException("Unimplemented method 'doPatch'");
+    public void doPatch(HttpServletRequest req, HttpServletResponse res) {
+        try {
+            res.sendError(HttpServletResponse.SC_NOT_IMPLEMENTED);
+        } catch (IOException e) {
+            TerminalStyle.showError(e.getMessage());
+        }
     }
 
 }

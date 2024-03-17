@@ -4,21 +4,23 @@ import java.util.ArrayList;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
-import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+import controleurs.HttpPatchServelet;
 import dao.SQL.terminal.TerminalStyle;
 import dao.util.TokenDAO;
 import dto.util.RESAPIToken;
 import io.jsonwebtoken.io.IOException;
 
 @WebServlet("/authorization/check/*")
-public class AuthorizationCheckRestAPI extends HttpServlet {
+public class AuthorizationCheckRestAPI extends HttpPatchServelet {
     private TokenDAO tokenDAO = new TokenDAO();
     private ObjectMapper objectMapper = new ObjectMapper();
 
+    /////////////////////////////// GET ////////////////////////////////
+    @Override
     public void doGet(HttpServletRequest req, HttpServletResponse res)
             throws ServletException, IOException, java.io.IOException {
         res.setContentType("application/json;charset=UTF-8");
@@ -30,6 +32,8 @@ public class AuthorizationCheckRestAPI extends HttpServlet {
             } else {
                 getById(req, res, info);
             }
+        } else {
+            res.sendError(HttpServletResponse.SC_UNAUTHORIZED);
         }
     }
 
@@ -74,12 +78,42 @@ public class AuthorizationCheckRestAPI extends HttpServlet {
         }
     }
 
-    /////////////////////////////// GET ////////////////////////////////
+    /////////////////////////////// POST ////////////////////////////////
+    @Override
+    public void doPost(HttpServletRequest req, HttpServletResponse res) {
+        try {
+            res.sendError(HttpServletResponse.SC_NOT_IMPLEMENTED);
+        } catch (Exception e) {
+            TerminalStyle.showError(e.getMessage());
+        }
+    }
+
+    /////////////////////////////// DELETE ////////////////////////////////
+    @Override
+    public void doDelete(HttpServletRequest req, HttpServletResponse res) {
+        try {
+            res.sendError(HttpServletResponse.SC_NOT_IMPLEMENTED);
+        } catch (Exception e) {
+            TerminalStyle.showError(e.getMessage());
+        }
+    }
+
+    /////////////////////////////// PATCH ////////////////////////////////
+    @Override
+    public void doPatch(HttpServletRequest req, HttpServletResponse res) {
+        try {
+            res.sendError(HttpServletResponse.SC_NOT_IMPLEMENTED);
+        } catch (Exception e) {
+            TerminalStyle.showError(e.getMessage());
+        }
+    }
+
+    /////////////////////////////// GET AUTHORISATION
     public static boolean isGetAuthorised(HttpServletRequest req, HttpServletResponse res) {
         return true;
     }
 
-    /////////////////////////////// POST////////////////////////////////
+    /////////////////////////////// POST AUTHORISATION
     public static boolean isPostAuthorised(HttpServletRequest req, HttpServletResponse res) {
         boolean isValid = false;
         String tokenId = req.getParameter("key");
@@ -91,7 +125,7 @@ public class AuthorizationCheckRestAPI extends HttpServlet {
 
         return isValid;
     }
-    /////////////////////////////// DELETE ////////////////////////////////
+    /////////////////////////////// DELETE AUTHORISATION
 
     public static boolean isDeleteAuthorized(HttpServletRequest req, HttpServletResponse res) {
         boolean isValid = false;
@@ -106,7 +140,7 @@ public class AuthorizationCheckRestAPI extends HttpServlet {
         return isValid;
     }
 
-    /////////////////////////////// PATCH ////////////////////////////////
+    /////////////////////////////// PATCH AUTHORISATION
     public static boolean isPatchAuthorized(HttpServletRequest req, HttpServletResponse res) {
         boolean isValid = false;
         String tokenId = req.getParameter("key");

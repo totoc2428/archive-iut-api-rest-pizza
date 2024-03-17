@@ -367,12 +367,12 @@ function initCommandes(){
     const commandesDataTab = commandesData.querySelector('table');
     
     //do init request
-    pizzasTabRequest(commandesDataTab);
+    //commandeTabRequest(commandesDataTab);
     
     // when we reload data
     commandesDataReload.addEventListener('click', event => {
         event.preventDefault();
-        pizzasTabRequest(commandesDataTab);
+        //commandeTabRequest(commandesDataTab);
     });
 
     //pizzas modif :
@@ -384,7 +384,7 @@ function initCommandes(){
         commandesAdd.style.display = 'flex';
         commandesAddFormSubmit.addEventListener('click', event => {
             event.preventDefault();
-            addIngredientsInTable(commandesAddForm);
+            //addCommandesInTable(commandesAddForm);
         });
     } else {
         commandesAdd.style.display = 'none';

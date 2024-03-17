@@ -7,19 +7,19 @@ import java.util.HashMap;
 import java.util.List;
 
 import javax.servlet.annotation.WebServlet;
-import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+import controleurs.HttpPatchServelet;
 import controleurs.util.AuthorizationCheckRestAPI;
 import dao.SQL.terminal.TerminalStyle;
 import dao.pizza.PizzaDAO;
 import dto.pizza.Pizza;
 
 @WebServlet("/pizzas/*")
-public class PizzaRestApi extends HttpServlet {
+public class PizzaRestApi extends HttpPatchServelet {
     private final static String CONTENT_TYPE = "application/json;charset=UTF-8";
 
     /////////////////////////////// GET ////////////////////////////////
@@ -128,6 +128,8 @@ public class PizzaRestApi extends HttpServlet {
                                 PizzaDAO.addIngredient(Integer.parseInt(splits[1]), Integer.parseInt(i));
                             }
                         }
+                    } else {
+                        res.sendError(HttpServletResponse.SC_REQUESTED_RANGE_NOT_SATISFIABLE);
                     }
                 }
 
@@ -164,4 +166,13 @@ public class PizzaRestApi extends HttpServlet {
 
     }
 
+    /////////////////////////////// PATCH ////////////////////////////////
+    @Override
+    public void doPatch(HttpServletRequest req, HttpServletResponse res) {
+        try {
+            res.sendError(HttpServletResponse.SC_NOT_IMPLEMENTED);
+        } catch (IOException e) {
+            TerminalStyle.showError(e.getMessage());
+        }
+    }
 }

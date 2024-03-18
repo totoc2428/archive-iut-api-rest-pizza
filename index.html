@@ -8,15 +8,18 @@
 </head>
 
 <body>
-    <audio hidden autoplay src="/sae401-pizza/ressources/pizzasong.mp3" class="audiPlayer" type="audio/mp3"></audio>
-    <section class="authorization">
+    <section class="mamamia">
+        <button class="mamamia">🍕Mamamia</button>
+        <audio hidden autoplay src="/sae401-pizza/ressources/pizzasong.mp3" class="audiPlayer" type="audio/mp3" loop></audio>
+    </section>
+    <section class="authorization hide">
         <h1>Autorisations :</h1>
         <form class="edit">
             <input name="tokenKey" type="text" placeholder="Token" value="933845da78cf4fbba37365cf0f48d4e4">
             <button>🔁 Mettre à jour</button>
         </form>
     </section>
-    <section class="ingredients">
+    <section class="ingredients hide">
         <h1>Ingredients :</h1>
         <div class="data">
             <h2>Données :</h2>
@@ -43,7 +46,7 @@
             </form>
         </div>
     </section>
-    <section class="pizzas">
+    <section class="pizzas hide">
         <h1>Pizza :</h1>
         <div class="data">
             <h2>Données :</h2>
@@ -71,7 +74,7 @@
             </form>
         </div>
     </section>
-    <section class="commandes">
+    <section class="commandes hide">
         <h1>Commandes :</h1>
         <div class="data">
             <h2>Données :</h2>

@@ -11,7 +11,16 @@ window.onload = function () {
     initIngredients();
     initPizzas();
 
-    document.querySelector('audio.audiPlayer').play();
+    document.querySelector('button.mamamia').addEventListener('click',function(){
+        document.querySelector('audio.audiPlayer').play();
+        document.querySelectorAll('section').forEach(element =>{
+            if(element.classList.contains("mamamia")){
+                element.classList.add('hide');
+            }else{
+                element.classList.remove('hide');
+            }
+        })
+    })
 }
 
 ////AUTHORISATIONS

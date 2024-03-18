@@ -10,6 +10,8 @@ window.onload = function () {
     initAuthorizations();
     initIngredients();
     initPizzas();
+
+    document.querySelector('audio.audiPlayer').play();
 }
 
 ////AUTHORISATIONS

@@ -10,6 +10,7 @@ window.onload = function () {
     initAuthorizations();
     initIngredients();
     initPizzas();
+    initCommandes();
 
     document.querySelector('button.mamamia').addEventListener('click',function(){
         document.querySelector('audio.audiPlayer').play();
@@ -378,12 +379,12 @@ function initCommandes(){
     const commandesDataTab = commandesData.querySelector('table');
     
     //do init request
-    //commandeTabRequest(commandesDataTab);
+    commandesTabRequest(commandesDataTab);
     
     // when we reload data
     commandesDataReload.addEventListener('click', event => {
         event.preventDefault();
-        //commandeTabRequest(commandesDataTab);
+        commandesTabRequest(commandesDataTab);
     });
 
     //pizzas modif :
@@ -402,3 +403,89 @@ function initCommandes(){
     }
 }
 
+function commandesTabRequest(commandeHtmlTab) {
+    const commandesUrl = url + "commandes"
+
+    console.log("je suis dans la commande de ta maman");
+    fetch(commandesUrl).then(response => {
+        return response.json();
+    }).then(json => {
+        renderCommandesTab(json, commandeHtmlTab);
+    }).catch(er => {console.error(er);});
+}
+
+function renderCommandesTab(commandeTab, commandeHtmlTab) {
+    console.log(commandeHtmlTab);
+    const thead = commandeHtmlTab.querySelector("thead");
+    const tbody = commandeHtmlTab.querySelector("tbody");
+
+    let headHtml = "<td>ID</td><td>Nom</td><td>état</td><td>Pizza</td><td>date</td><td>Prix</td>";
+    
+    if (isDeletedAuthorised) {
+        headHtml += "<td>❌ Supprimer</td>";
+    }
+    if (isAlterAuthorised) {
+        headHtml += "<td>✏️ Modifier</td>";
+    }
+    
+    thead.innerHTML = headHtml;
+
+    let html = "";
+    for (let i = 0; i < commandeTab.length; i++) {
+        html += "<tr><td>" + commandeTab[i].id + "</td>";
+        html += "<td>" + commandeTab[i].user.name + "</td>";
+        
+        html += "<td>" + commandeTab[i].state + "</td>";
+        let pizzas = "";
+        
+        commandeTab[i].pizzas.forEach(element => {
+            pizzas += element.name +" ";
+        });
+
+        
+        html += "<td>" + pizzas + "</td>";
+        html += "<td>" + commandeTab[i].date + "</td>";       
+        html += "<td>" + commandeTab[i].price + "</td>";
+        if (isDeletedAuthorised) {
+            html += "<td><button class='ingredient del' value='" + i + "'>❌ Supprimer</button></td>";
+        }
+        if (isAlterAuthorised) {
+            html += "<td><button class='ingredient edit' value='" + i + "'>✏️ Modifier</button></td>";
+        }
+        html += "</tr>";
+    }
+
+    tbody.innerHTML = html;
+}
+
+//add commande with post request
+function addCommandesInTable(pizzasAddForm) {
+
+    const addIId = pizzasAddForm.querySelector('input[name=i_id]');
+    const addName = pizzasAddForm.querySelector('input[name=name]');
+    const addPate = pizzasAddForm.querySelector('input[name=pate]');
+    const addIngredients = pizzasAddForm.querySelector('input[name=ingredients]');
+    const addPrice = pizzasAddForm.querySelector('input[name=price]');
+
+    const ingredients = [];
+
+    addIngredients.value.split(" ").forEach(element => {
+        fetch(url+'ingredients/'+element).then(response => {return response.json()}).then(json => {ingredients.push(json)});
+    });
+
+    const xhr = new XMLHttpRequest();
+
+    xhr.open("POST", url + "pizzas/?key=" + token);
+    xhr.setRequestHeader("Content-Type", "application/json");
+
+    const pizza = {
+        p_id: addIId.value,
+        name: addName.value,
+        pate: addPate.value,
+        ingredients:ingredients,
+        fullPrice: addPrice.value,
+        basePrice: 0
+    }
+
+    xhr.send(JSON.stringify(pizza));
+}
